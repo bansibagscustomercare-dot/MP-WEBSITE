@@ -9,13 +9,19 @@ import HeroAccordion from "../components/HeroAccordion";
 import WorldMap from "../components/WorldMap";
 import ScrollReveal from "../components/ScrollReveal";
 import { SITE, whatsappChatURL } from "../data/site";
-import { categories } from "../data/products";
+import { categories, getProductBySlug, categoryLabel } from "../data/products";
 
 const categoryIcons = {
   drums: Disc, gears: Cog, shafts: Ruler, clutch: Settings, bearings: CircleDot,
   pedestals: Box, pulleys: Circle, rollers: Cylinder, brakes: OctagonX,
   "chain-wheels": Link2, brackets: Wrench, moulds: Hammer, misc: Layers,
 };
+
+const featuredSlugs = [
+  "ci-miller-drum-new-model", "ci-miller-drum", "drum-yoke", "yoke",
+  "yoke-pedestal", "85-teeth-sayaji-ring", "12t-bevel-gear", "bearing-pulley",
+];
+const featured = featuredSlugs.map(getProductBySlug).filter(Boolean);
 
 const highlights = [
   { title: "Direct manufacturer — no middleman", image: "/about-workshop.jpg", to: "/about" },
@@ -83,6 +89,34 @@ const Home = () => {
       />
 
       <HeroAccordion />
+
+      {/* Main products */}
+      <section className="pt-12 md:pt-16 pb-6 md:pb-10" data-testid="home-featured">
+        <div className="container-mp">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <h2 className="h2-section">Our main products</h2>
+            <Link to="/products" className="caption-link !w-auto shrink-0" data-testid="featured-view-all">
+              <span className="cl-text">View all products</span>
+              <ArrowRight size={16} strokeWidth={2.5} className="shrink-0 mt-0.5" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {featured.map((p, i) => (
+              <ScrollReveal key={p.slug} delay={i * 40} className="h-full">
+                <Link to={`/products/${p.slug}`} className="card-mp flex flex-col h-full" data-testid={`featured-${p.slug}`}>
+                  <div className="bg-white aspect-[3/2] relative">
+                    <img src={p.image} alt={p.name} loading="lazy" className="absolute inset-0 w-full h-full object-contain" />
+                  </div>
+                  <div className="p-4 border-t border-hairline flex-1">
+                    <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#3A3F45]">{categoryLabel(p.category)}</div>
+                    <h3 className="mt-1 font-display font-bold text-[22px] md:text-[24px] leading-[1.05] text-black line-clamp-2">{p.name}</h3>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Intro */}
       <section className="section" data-testid="home-intro">

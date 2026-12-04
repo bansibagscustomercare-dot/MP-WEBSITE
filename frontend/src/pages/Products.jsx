@@ -82,7 +82,7 @@ const Products = () => {
             )}
           </div>
 
-          <div className="mt-3 -mx-1 flex gap-2 overflow-x-auto pb-1.5" data-testid="category-chips">
+          <div className="mt-3 flex flex-nowrap gap-1.5 overflow-x-auto pb-1.5 chip-row" data-testid="category-chips">
             {categories.map((c) => (
               <button
                 key={c.id}
@@ -131,7 +131,7 @@ const Products = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {filtered.map((p, i) => (
-                  <ScrollReveal key={p.id} delay={Math.min(i * 25, 200)}>
+                  <ScrollReveal key={p.id} delay={Math.min(i * 25, 200)} className="h-full">
                     <ProductCard product={p} onInquire={setInquiryProduct} />
                   </ScrollReveal>
                 ))}
