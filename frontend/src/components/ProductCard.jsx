@@ -6,7 +6,7 @@ import { slugify, categoryLabel } from "../data/products";
 export const ProductCard = ({ product, onInquire }) => {
   const handleId = `product-card-${slugify(product.name)}`;
   return (
-    <article className="group card-mp flex flex-col" data-testid={handleId}>
+    <article className="group card-mp flex flex-col h-full" data-testid={handleId}>
       <Link
         to={`/products/${product.slug}`}
         className="bg-white aspect-[3/2] flex items-center justify-center relative"
@@ -28,12 +28,12 @@ export const ProductCard = ({ product, onInquire }) => {
         <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#3A3F45]">
           {categoryLabel(product.category)}
         </div>
-        <h3 className="font-display font-bold text-[24px] leading-[1.05] text-black">
+        <h3 className="font-display font-bold text-[24px] leading-[1.05] text-black line-clamp-2 min-h-[50px]">
           <Link to={`/products/${product.slug}`} className="hover:text-[#C04028] transition-colors" data-testid={`${handleId}-link`}>
             {product.name}
           </Link>
         </h3>
-        <p className="text-[14px] leading-relaxed flex-1 text-[#3A3F45]">{product.detail}</p>
+        <p className="text-[14px] leading-relaxed flex-1 text-[#3A3F45] line-clamp-2">{product.detail}</p>
         <button
           type="button"
           onClick={() => onInquire(product)}
