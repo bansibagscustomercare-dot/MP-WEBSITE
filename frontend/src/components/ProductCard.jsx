@@ -14,7 +14,7 @@ export const ProductCard = ({ product, onInquire }) => {
         tabIndex={-1}
       >
         {product.image ? (
-          <img src={product.image} alt={product.name} loading="lazy" className="absolute inset-0 w-full h-full object-contain" />
+          <img src={product.image} alt={product.name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain" />
         ) : (
           <img
             src="/logo.png"
