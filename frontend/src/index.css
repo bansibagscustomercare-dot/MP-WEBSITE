@@ -252,6 +252,11 @@ body {
   .hxm-body { position: absolute; left: 16px; right: 16px; bottom: 22px; z-index: 3; opacity: 0; transition: opacity 0.3s var(--ease); pointer-events: none; }
   .hxm-slice.is-open .hxm-body { opacity: 1; pointer-events: auto; transition-delay: 0.25s; }
   .hxm-slice .hx-title { font-size: 32px; margin-bottom: 14px; }
+  /* open mobile slice: photo on top, text in its own band below so the headline never covers the product */
+  .hxm-slice.is-open .hx-img { inset: 0 0 auto 0; height: calc(100% - 150px); transform: none; }
+  .hxm-slice.tone-light.is-open { background: #F4F5F7; }
+  .hxm-slice.is-open .hxm-body { bottom: 0; padding: 0 0 20px; }
+  .hxm-slice.is-open .hx-title { margin-bottom: 12px; }
 
   /* image blur-up */
   .blurup { filter: blur(12px); transform: scale(1.03); transition: filter 0.5s ease-out, transform 0.5s ease-out; }
