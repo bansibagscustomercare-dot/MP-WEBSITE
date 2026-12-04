@@ -8,7 +8,7 @@ const CLIPS = [
 ];
 
 // Muted looping clip: loads only near the viewport, plays only while visible.
-const Clip = ({ id, caption }) => {
+const Clip = ({ id, caption, hideMobile }) => {
   const ref = useRef(null);
   useEffect(() => {
     const v = ref.current;
@@ -34,7 +34,7 @@ const Clip = ({ id, caption }) => {
   }, []);
 
   return (
-    <figure className="relative bg-black aspect-video overflow-hidden m-0" data-testid={`factory-clip-${id}`}>
+    <figure className={`relative bg-black aspect-video overflow-hidden m-0 ${hideMobile ? "max-md:hidden" : ""}`} data-testid={`factory-clip-${id}`}>
       <video
         ref={ref}
         className="absolute inset-0 w-full h-full object-cover"
@@ -56,7 +56,7 @@ const Clip = ({ id, caption }) => {
 
 const FactoryVideos = ({ ids = [1, 2, 3, 4], cols = "sm:grid-cols-2" }) => (
   <div className={`grid grid-cols-1 ${cols} gap-4 md:gap-6`}>
-    {CLIPS.filter((c) => ids.includes(c.id)).map((c) => <Clip key={c.id} {...c} />)}
+    {CLIPS.filter((c) => ids.includes(c.id)).map((c, i) => <Clip key={c.id} {...c} hideMobile={i >= 2} />)}
   </div>
 );
 

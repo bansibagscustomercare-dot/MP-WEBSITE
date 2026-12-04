@@ -26,7 +26,7 @@ export const HeroAccordion = ({ slides = heroSlides }) => {
   );
 
   const cols = slides.map((_, i) => (i === active ? "1fr" : `${STRIP}px`)).join(" ");
-  const rows = slides.map((_, i) => (i === active ? "1fr" : "60px")).join(" ");
+  const rows = slides.map((_, i) => (i === active ? "1fr" : "52px")).join(" ");
 
   return (
     <section aria-label="Featured products" data-testid="hero-accordion" onKeyDown={onKey}>
@@ -63,7 +63,7 @@ export const HeroAccordion = ({ slides = heroSlides }) => {
       </div>
 
       {/* Mobile */}
-      <div className="hxm" style={{ gridTemplateRows: rows, height: 60 * (n - 1) + 440 }}>
+      <div className="hxm" style={{ gridTemplateRows: rows, height: 52 * (n - 1) + 370 }}>
         {slides.map((s, i) => {
           const open = i === active;
           return (

@@ -34,7 +34,7 @@ export const Navbar = () => {
       {/* Logo row */}
       <div className="container-mp flex items-center justify-between py-3 md:pt-4 md:pb-3">
         <Link to="/" aria-label="MP Industries — Home" data-testid="navbar-logo-link">
-          <Logo />
+          <Logo withMetro />
         </Link>
 
         <div className="hidden md:flex items-center gap-5">

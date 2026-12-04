@@ -60,6 +60,10 @@ export const Footer = () => {
             <img src="/logo.png" alt="MP Industries logo" style={{ height: 36, width: "auto" }} />
             <span className="font-display font-bold text-[22px] tracking-wide">MP INDUSTRIES</span>
           </div>
+          <div className="flex items-center gap-3" data-testid="footer-metro">
+            <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/70">Part of</span>
+            <span className="bg-white px-2 py-1.5 inline-flex"><img src="/metro-logo.webp" alt="Metro Engineering" style={{ height: 30, width: "auto" }} /></span>
+          </div>
           <p className="text-[13px] text-white/70 text-center">© {new Date().getFullYear()} MP Industries®. All rights reserved. Registered Trademark ® · Since {SITE.founded}</p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
