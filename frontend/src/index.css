@@ -161,6 +161,11 @@ body {
     border: 1px solid var(--hairline); color: var(--graphite); background: #fff;
     transition: all 0.3s var(--ease); white-space: nowrap;
   }
+  .chip-row { scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  @media (min-width: 1024px) {
+    .chip-row .chip { flex: 1 1 auto; justify-content: center; padding: 8px 6px; font-size: 12px; letter-spacing: 0.03em; }
+  }
   .chip:hover { color: var(--ink); border-color: var(--ink); }
   .chip-active { background-color: var(--ink); color: #fff; border-color: var(--ink); }
 
