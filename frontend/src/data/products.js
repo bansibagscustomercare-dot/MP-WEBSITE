@@ -80,7 +80,6 @@ const rawProducts = [
   // ── pulleys ──────────────────────────────
   { id: 43, name: "Cable Roller Pulley", category: "pulleys", detail: "Cable guide roller pulley.", image: "/images/products/cable-roller-pulley.webp" },
   { id: 44, name: "Bearing Pulley", category: "pulleys", detail: "Pulley with integrated bearing seat.", image: "/images/products/bearing-pulley.webp" },
-  { id: 76, name: "Bearing Pulley Heavy", category: "pulleys", detail: "Heavy-section bearing pulley.", image: "/images/products/bearing-pulley-heavy.webp" },
   { id: 45, name: "11-Inch Bearing Bush Pulley", category: "pulleys", detail: "11-inch bearing bush pulley.", image: "/images/products/11-inch-bearing-bush-pulley.webp" },
   { id: 46, name: "20\" 2B Pulley", category: "pulleys", detail: "20-inch twin-belt (2B) pulley.", image: "/images/products/20-2b-pulley.webp" },
   { id: 47, name: "3.5\" 2B Pulley", category: "pulleys", detail: "3.5-inch twin-belt (2B) pulley.", image: "/images/products/3-5-2b-pulley.webp" },
