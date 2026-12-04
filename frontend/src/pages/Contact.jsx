@@ -16,7 +16,7 @@ const Contact = () => {
       />
 
       <PageHeader
-        image="/images/header-contact.png"
+        image="/images/header-contact.webp"
         eyebrow="Contact"
         title="Get in Touch."
         subtext="Have a requirement or a question? Reach out to us — we respond fast."

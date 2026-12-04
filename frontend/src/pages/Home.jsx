@@ -8,6 +8,7 @@ import SEO from "../components/SEO";
 import HeroAccordion from "../components/HeroAccordion";
 import WorldMap from "../components/WorldMap";
 import ScrollReveal from "../components/ScrollReveal";
+import FactoryVideos from "../components/FactoryVideos";
 import { SITE, whatsappChatURL } from "../data/site";
 import { categories, getProductBySlug, categoryLabel } from "../data/products";
 
@@ -24,9 +25,9 @@ const featuredSlugs = [
 const featured = featuredSlugs.map(getProductBySlug).filter(Boolean);
 
 const highlights = [
-  { title: "Direct manufacturer — no middleman", image: "/about-workshop.jpg", to: "/about" },
-  { title: "Pan-India supply to dealers and OEMs", image: "/workshop.jpg", to: "/products" },
-  { title: "Export ready — Africa and the Middle East", image: "/images/header-products.png", to: "/contact" },
+  { title: "Direct manufacturer — no middleman", image: "/about-workshop.webp", to: "/about" },
+  { title: "Pan-India supply to dealers and OEMs", image: "/workshop.webp", to: "/products" },
+  { title: "Export ready — Africa and the Middle East", image: "/images/header-products.webp", to: "/contact" },
 ];
 
 const facts = [
@@ -105,7 +106,7 @@ const Home = () => {
               <ScrollReveal key={p.slug} delay={i * 40} className="h-full">
                 <Link to={`/products/${p.slug}`} className="card-mp flex flex-col h-full" data-testid={`featured-${p.slug}`}>
                   <div className="bg-white aspect-[3/2] relative">
-                    <img src={p.image} alt={p.name} loading="lazy" className="absolute inset-0 w-full h-full object-contain" />
+                    <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain" />
                   </div>
                   <div className="p-4 border-t border-hairline flex-1">
                     <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#3A3F45]">{categoryLabel(p.category)}</div>
@@ -155,6 +156,15 @@ const Home = () => {
               <span>All products</span>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Factory videos */}
+      <section className="pb-14 md:pb-20" data-testid="home-factory">
+        <div className="container-mp">
+          <h2 className="h2-section">Inside our factory</h2>
+          <p className="lead mt-4 max-w-3xl">Real parts, real workshop — casting, finishing and machining at our Ahmedabad unit.</p>
+          <div className="mt-8"><FactoryVideos /></div>
         </div>
       </section>
 

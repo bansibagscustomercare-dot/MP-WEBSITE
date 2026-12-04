@@ -5,7 +5,6 @@ import SEO from "../components/SEO";
 import PageHeader from "../components/PageHeader";
 import ProductCard from "../components/ProductCard";
 import InquiryModal from "../components/InquiryModal";
-import ScrollReveal from "../components/ScrollReveal";
 import { products, categories } from "../data/products";
 import { whatsappChatURL } from "../data/site";
 
@@ -47,7 +46,7 @@ const Products = () => {
 
       <PageHeader
         testId="products-header"
-        image="/images/header-products.png"
+        image="/images/header-products.webp"
         eyebrow="Catalog"
         title="Our Products."
         subtext="Precision-engineered concrete mixer machine parts. 69+ components for every application."
@@ -131,9 +130,9 @@ const Products = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {filtered.map((p, i) => (
-                  <ScrollReveal key={p.id} delay={Math.min(i * 25, 200)} className="h-full">
+                  <div key={p.id} className="h-full">
                     <ProductCard product={p} onInquire={setInquiryProduct} />
-                  </ScrollReveal>
+                  </div>
                 ))}
               </div>
             </>

@@ -5,6 +5,7 @@ import SEO from "../components/SEO";
 import PageHeader from "../components/PageHeader";
 import Timeline from "../components/Timeline";
 import ScrollReveal from "../components/ScrollReveal";
+import FactoryVideos from "../components/FactoryVideos";
 
 const stats = [
   { value: "35+", label: "Years in Business" },
@@ -60,7 +61,7 @@ const About = () => {
       />
 
       <PageHeader
-        image="/images/header-about.png"
+        image="/images/header-about.webp"
         eyebrow="About MP Industries"
         title="35+ Years of Precision."
         subtext="Trusted by manufacturers, dealers and contractors across India, Africa and the Middle East."
@@ -131,7 +132,7 @@ const About = () => {
           width: "100%",
           minHeight: 260,
           backgroundImage:
-            "linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.35) 100%), url('/about-workshop.jpg')",
+            "linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.35) 100%), url('/about-workshop.webp')",
           backgroundSize: "cover",
           backgroundPosition: "center center",
           backgroundRepeat: "no-repeat",
@@ -376,6 +377,16 @@ const About = () => {
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── On the shop floor ───────────────────────────────────────── */}
+      <section className="bg-white-section" data-testid="about-factory">
+        <div className="container-mp section">
+          <div className="eyebrow">On the Shop Floor</div>
+          <h2 className="h1-section mt-3">Made in our own workshop.</h2>
+          <p className="lead mt-4 max-w-3xl">From casting to finishing and machining, every part is handled at our Ahmedabad unit.</p>
+          <div className="mt-8"><FactoryVideos ids={[1, 4]} /></div>
         </div>
       </section>
 
