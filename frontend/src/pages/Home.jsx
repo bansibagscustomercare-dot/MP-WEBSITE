@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Disc, Cog, Ruler, Settings, CircleDot, Box, Circle, Cylinder,
+  ArrowRight, Phone, MessageCircle, Disc, Cog, Ruler, Settings, CircleDot, Box, Circle, Cylinder,
   OctagonX, Link2, Wrench, Hammer, Layers, Grid2x2,
 } from "lucide-react";
 import SEO from "../components/SEO";
@@ -89,6 +89,25 @@ const Home = () => {
         jsonLd={jsonLd}
       />
 
+      {/* Mobile intro: say what we do in the first seconds */}
+      <section className="md:hidden px-4 pt-5 pb-6 bg-white" data-testid="home-mobile-intro">
+        <div className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand">Ahmedabad, India · Since {SITE.founded}</div>
+        <h1 className="mt-2 font-display font-extrabold text-[38px] leading-[1.02] text-black" data-testid="home-h1-mobile">
+          Cast iron parts for concrete mixer machines
+        </h1>
+        <p className="mt-3 text-[16px] leading-snug text-[#3A3F45]">
+          Drums, yokes, gears, shafts and more. Supplied across India, exported to Africa and the Middle East.
+        </p>
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          <a href={whatsappChatURL()} target="_blank" rel="noopener noreferrer" className="btn-primary !justify-center !px-3" data-testid="mobile-intro-whatsapp">
+            <MessageCircle size={18} strokeWidth={2.5} /> WhatsApp
+          </a>
+          <a href={`tel:${SITE.phonePrimary.replace(/\s/g, "")}`} className="btn-secondary !justify-center !px-3" data-testid="mobile-intro-call">
+            <Phone size={18} strokeWidth={2.5} /> Call us
+          </a>
+        </div>
+      </section>
+
       <HeroAccordion />
 
       {/* Main products */}
@@ -103,7 +122,7 @@ const Home = () => {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {featured.map((p, i) => (
-              <ScrollReveal key={p.slug} delay={i * 40} className="h-full">
+              <ScrollReveal key={p.slug} delay={i * 40} className={`h-full ${i >= 4 ? "max-md:hidden" : ""}`}>
                 <Link to={`/products/${p.slug}`} className="card-mp flex flex-col h-full" data-testid={`featured-${p.slug}`}>
                   <div className="bg-white aspect-[3/2] relative">
                     <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain" />
@@ -120,7 +139,7 @@ const Home = () => {
       </section>
 
       {/* Intro */}
-      <section className="section" data-testid="home-intro">
+      <section className="section max-md:hidden" data-testid="home-intro">
         <div className="container-mp">
           <ScrollReveal>
             <h1 className="h1-hero max-w-3xl" data-testid="home-h1">The MP Industries range</h1>
@@ -138,7 +157,7 @@ const Home = () => {
       </section>
 
       {/* Product programme */}
-      <section className="pb-14 md:pb-20" data-testid="home-programme">
+      <section className="pb-10 md:pb-20" data-testid="home-programme">
         <div className="container-mp">
           <h2 className="h2-section mb-6">Our product programme</h2>
           <div className="tile-grid">
@@ -160,7 +179,7 @@ const Home = () => {
       </section>
 
       {/* Factory videos */}
-      <section className="pb-14 md:pb-20" data-testid="home-factory">
+      <section className="pb-10 md:pb-20" data-testid="home-factory">
         <div className="container-mp">
           <h2 className="h2-section">Inside our factory</h2>
           <p className="lead mt-4 max-w-3xl">Real parts, real workshop — casting, finishing and machining at our Ahmedabad unit.</p>
@@ -169,7 +188,7 @@ const Home = () => {
       </section>
 
       {/* Highlights */}
-      <section className="pb-14 md:pb-20" data-testid="home-highlights">
+      <section className="pb-14 md:pb-20 max-md:hidden" data-testid="home-highlights">
         <div className="container-mp">
           <h2 className="h2-section mb-6">Why buyers choose MP</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -191,7 +210,7 @@ const Home = () => {
       </section>
 
       {/* Facts */}
-      <section className="pb-14 md:pb-20" data-testid="home-facts">
+      <section className="pb-10 md:pb-20" data-testid="home-facts">
         <div className="container-mp">
           <h2 className="h2-section mb-6">MP Industries in numbers</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline">
@@ -206,7 +225,7 @@ const Home = () => {
       </section>
 
       {/* Reach */}
-      <section className="pb-14 md:pb-20" data-testid="home-reach">
+      <section className="pb-14 md:pb-20 max-md:hidden" data-testid="home-reach">
         <div className="container-mp">
           <h2 className="h2-section">Trusted across borders</h2>
           <p className="lead mt-4 max-w-3xl">

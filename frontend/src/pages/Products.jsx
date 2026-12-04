@@ -128,7 +128,7 @@ const Products = () => {
               >
                 Showing {filtered.length} of {products.length} products
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                 {filtered.map((p, i) => (
                   <div key={p.id} className="h-full">
                     <ProductCard product={p} onInquire={setInquiryProduct} />
