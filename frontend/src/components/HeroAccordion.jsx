@@ -63,13 +63,13 @@ export const HeroAccordion = ({ slides = heroSlides }) => {
       </div>
 
       {/* Mobile */}
-      <div className="hxm" style={{ gridTemplateRows: rows, height: 60 * (n - 1) + 360 }}>
+      <div className="hxm" style={{ gridTemplateRows: rows, height: 60 * (n - 1) + 440 }}>
         {slides.map((s, i) => {
           const open = i === active;
           return (
             <div key={s.id} className={`hxm-slice ${open ? "is-open" : ""} ${s.tone === "light" ? "tone-light" : ""}`}>
               {s.image ? <img className="hx-img" src={s.image} alt="" loading={i === 0 ? "eager" : "lazy"} style={{ objectPosition: open ? "85% 50%" : "70% 50%" }} /> : <div className="hx-img-ph" />}
-              <div className="hx-shade" style={{ background: open ? (s.tone === "light" ? "linear-gradient(to top, rgba(255,255,255,.9) 0%, rgba(255,255,255,.55) 35%, rgba(255,255,255,0) 65%)" : "linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.1))") : "rgba(0,0,0,.5)" }} />
+              <div className="hx-shade" style={{ background: open ? (s.tone === "light" ? "none" : "linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.1))") : "rgba(0,0,0,.5)" }} />
               <button className="hxm-bar" onClick={() => setActive(i)} aria-expanded={open}>
                 <b>{pad(i)}</b>
                 {!open && <span>{s.title}</span>}

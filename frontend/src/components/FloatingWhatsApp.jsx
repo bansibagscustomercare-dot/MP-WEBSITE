@@ -1,7 +1,11 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import { whatsappChatURL } from "../data/site";
 
 export const FloatingWhatsApp = () => {
+  const { pathname } = useLocation();
+  // On product pages the sticky bottom bar replaces this button on mobile.
+  const onProductPage = pathname.startsWith("/products/");
   return (
     <a
       href={whatsappChatURL()}
@@ -9,7 +13,7 @@ export const FloatingWhatsApp = () => {
       rel="noopener noreferrer"
       aria-label="Chat with MP Industries on WhatsApp"
       data-testid="floating-whatsapp-btn"
-      className="group fixed bottom-5 right-5 z-50 inline-flex items-center justify-center w-14 h-14 rounded-full"
+      className={`group fixed bottom-5 right-5 z-50 items-center justify-center w-14 h-14 rounded-full ${onProductPage ? "hidden md:inline-flex" : "inline-flex"}`}
       style={{ backgroundColor: "#25D366" }}
     >
       <svg

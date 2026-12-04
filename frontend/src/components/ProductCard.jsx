@@ -1,20 +1,20 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { categories } from "../data/products";
-
-const slugify = (s) =>
-  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-
-const categoryLabel = (id) =>
-  categories.find((c) => c.id === id)?.label || id;
+import { slugify, categoryLabel } from "../data/products";
 
 export const ProductCard = ({ product, onInquire }) => {
   const handleId = `product-card-${slugify(product.name)}`;
   return (
     <article className="group card-mp flex flex-col" data-testid={handleId}>
-      <div className="product-ph aspect-[4/3] flex items-center justify-center relative">
+      <Link
+        to={`/products/${product.slug}`}
+        className="bg-white aspect-[3/2] flex items-center justify-center relative"
+        aria-label={`View ${product.name}`}
+        tabIndex={-1}
+      >
         {product.image ? (
-          <img src={product.image} alt={product.name} loading="lazy" className="w-full h-full object-contain" />
+          <img src={product.image} alt={product.name} loading="lazy" className="absolute inset-0 w-full h-full object-contain" />
         ) : (
           <img
             src="/logo.png"
@@ -22,14 +22,16 @@ export const ProductCard = ({ product, onInquire }) => {
             style={{ width: "42%", height: "auto", objectFit: "contain", opacity: 0.12 }}
           />
         )}
-      </div>
+      </Link>
 
       <div className="p-4 flex flex-col gap-1.5 flex-1 border-t border-hairline">
         <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#3A3F45]">
           {categoryLabel(product.category)}
         </div>
         <h3 className="font-display font-bold text-[24px] leading-[1.05] text-black">
-          {product.name}
+          <Link to={`/products/${product.slug}`} className="hover:text-[#C04028] transition-colors" data-testid={`${handleId}-link`}>
+            {product.name}
+          </Link>
         </h3>
         <p className="text-[14px] leading-relaxed flex-1 text-[#3A3F45]">{product.detail}</p>
         <button
