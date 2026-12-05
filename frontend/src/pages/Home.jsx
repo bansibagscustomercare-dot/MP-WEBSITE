@@ -21,8 +21,8 @@ const categoryIcons = {
 };
 
 const featuredSlugs = [
-  "ci-miller-drum-new-model", "ci-miller-drum", "drum-yoke", "yoke",
-  "yoke-pedestal", "85-teeth-sayaji-ring", "12t-bevel-gear", "bearing-pulley",
+  "concrete-mixer-machine-complete", "ci-miller-drum-new-model", "ci-miller-drum", "drum-yoke",
+  "yoke", "yoke-pedestal", "85-teeth-sayaji-ring", "12t-bevel-gear",
 ];
 const featured = featuredSlugs.map(getProductBySlug).filter(Boolean);
 
@@ -231,13 +231,13 @@ const Home = () => {
           <h2 className="h2-section">Concrete mixer machines and parts from MP Brand</h2>
           <p className="lead mt-4 max-w-3xl">
             MP Brand is an Ahmedabad-based manufacturer of concrete mixer machines and spare parts. We sell the complete mixer machine, manual and engine operated,
-            and make 72 cast iron and steel parts, including mixer drums, Miller and Sayaji ring gears, bevel and drum shafts, yokes, bearing pedestals and pulleys.
+            and make 71 cast iron and steel parts, including mixer drums, Miller and Sayaji ring gears, bevel and drum shafts, yokes, bearing pedestals and pulleys.
             Founded in 1990 and part of Metro Engineering, we supply mixer makers, dealers and contractors across India and
             export to Africa and the Middle East. For export we can dismantle the machine and send it with all the parts required. GST and IEC registered.
           </p>
           <ul className="mt-6 grid gap-3 md:grid-cols-2 max-w-4xl text-[16px] text-[#3A3F45]">
             <li><strong className="text-black">35+ years of manufacturing.</strong> Founded 1990, relaunched 2017.</li>
-            <li><strong className="text-black">Wide range.</strong> Manual and engine operated mixer machines, plus 72 mixer parts, from one supplier.</li>
+            <li><strong className="text-black">Wide range.</strong> Manual and engine operated mixer machines, plus 71 mixer parts, from one supplier.</li>
             <li><strong className="text-black">Made to your requirement.</strong> Cast iron as standard, mild steel or other material on request.</li>
             <li><strong className="text-black">Domestic and export.</strong> Pan-India supply, container exports to Africa and the Middle East.</li>
           </ul>

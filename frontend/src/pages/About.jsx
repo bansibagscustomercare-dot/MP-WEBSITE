@@ -9,7 +9,7 @@ import FactoryGallery from "../components/FactoryGallery";
 
 const stats = [
   { value: "35+", label: "Years in Business" },
-  { value: "72", label: "Products" },
+  { value: "71", label: "Products" },
   { value: "Pan-India", label: "Supply Network" },
   { value: "3", label: "Continents Served" },
 ];
@@ -38,8 +38,8 @@ const milestones = [
   {
     year: "2022",
     title: "Machinery Upgrade",
-    desc: "Invested in advanced manufacturing equipment. Elevated precision and production capacity across all 72 product lines.",
-    popover: "Invested in advanced CNC and casting equipment. Lifted production capacity and tolerances across the full 72 product catalog.",
+    desc: "Invested in advanced manufacturing equipment. Elevated precision and production capacity across all 71 product lines.",
+    popover: "Invested in advanced CNC and casting equipment. Lifted production capacity and tolerances across the full 71 product catalog.",
   },
   {
     year: "2026",
@@ -55,7 +55,7 @@ const About = () => {
     <>
       <SEO
         title="About MP Brand | 35+ Years Manufacturing Mixer Parts in Ahmedabad"
-        description="Established 1990. Acquired & relaunched 2017. MP Brand manufactures 72 precision concrete mixer machine parts in Ahmedabad — trusted by OEMs and dealers across India, Africa and the Middle East."
+        description="Established 1990. Acquired & relaunched 2017. MP Brand manufactures 71 precision concrete mixer machine parts in Ahmedabad — trusted by OEMs and dealers across India, Africa and the Middle East."
         keywords="MP Brand Ahmedabad, mixer parts manufacturer history, concrete mixer parts company, registered mixer parts brand"
         path="/about"
       />
@@ -159,21 +159,21 @@ const About = () => {
           width="2400"
           height="881"
           loading="lazy"
-          className="block w-full h-auto"
+          className="block w-full max-md:h-[340px] max-md:object-cover md:h-auto"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent max-md:bg-gradient-to-t max-md:from-black/85 max-md:via-black/20 max-md:to-transparent" aria-hidden="true" />
         <div className="absolute inset-0 flex items-end md:items-center">
-          <div className="container-mp w-full pb-2 md:pb-0">
+          <div className="container-mp w-full pb-5 md:pb-0">
             <div className="md:max-w-[46%]">
-              <div className="hidden md:block" style={{ fontFamily: "Barlow, sans-serif", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(255,255,255,0.75)" }}>
+              <div style={{ fontFamily: "Barlow, sans-serif", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(255,255,255,0.75)" }}>
                 AHMEDABAD, INDIA · EST. 1990
               </div>
-              <h2 className="md:mt-3" style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontWeight: 700, color: "#fff", fontSize: "clamp(17px, 3.2vw, 38px)", lineHeight: 1.12 }}>
+              <h2 className="mt-2 md:mt-3" style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontWeight: 700, color: "#fff", fontSize: "clamp(22px, 3.2vw, 38px)", lineHeight: 1.12 }}>
                 Three decades of precision.<br />
                 One name you can trust.
               </h2>
-              <div className="hidden md:block" style={{ width: 48, height: 2, backgroundColor: "#C04028", margin: "18px 0" }} aria-hidden="true" />
-              <p className="hidden md:block" style={{ fontFamily: "Barlow, sans-serif", fontSize: 15, color: "rgba(255,255,255,0.82)", maxWidth: 440, lineHeight: 1.65 }}>
+              <div style={{ width: 48, height: 2, backgroundColor: "#C04028", margin: "18px 0" }} aria-hidden="true" />
+              <p style={{ fontFamily: "Barlow, sans-serif", fontSize: "clamp(12px, 1.6vw, 15px)", color: "rgba(255,255,255,0.82)", maxWidth: 440, lineHeight: 1.65 }}>
                 From a single workshop in Ahmedabad to a pan-India supply network and
                 international export — MP Brand has been building the parts that
                 keep India's construction moving.
@@ -385,7 +385,7 @@ const About = () => {
         <div className="container-mp section">
           <ScrollReveal>
             <div className="eyebrow">What We Make</div>
-            <h2 className="h1-section mt-3">72 precision-engineered components.</h2>
+            <h2 className="h1-section mt-3">71 precision-engineered components.</h2>
             <p className="lead mt-3 max-w-3xl">
               From drums and yokes to gears, bearings, clutch systems, shafts, and pulleys —
               covering virtually every mechanical need of a concrete mixer machine.
@@ -447,7 +447,7 @@ const About = () => {
             {[
               { icon: BadgeCheck, label: "Registered ® Trademark" },
               { icon: ShieldCheck, label: "35+ Years Experience" },
-              { icon: Factory, label: "72 Products" },
+              { icon: Factory, label: "71 Products" },
               { icon: Globe2, label: "Pan-India + Export" },
               { icon: Users, label: "Direct Manufacturer" },
             ].map(({ icon: Icon, label }, i) => (
