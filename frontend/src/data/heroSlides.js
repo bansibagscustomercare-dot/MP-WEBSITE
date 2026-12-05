@@ -15,6 +15,4 @@ export const heroSlides = [
     to: "/products?category=shafts", image: "/images/hero/shafts.webp", focus: 71, tone: "light" },
   { id: "pedestals", title: "Pedestals", kicker: "", headline: "Yoke & bearing pedestals", cta: "View pedestals",
     to: "/products?category=pedestals", image: "/images/hero/pedestals.webp", focus: 71, tone: "light" },
-  { id: "pulleys", title: "Bearing pulleys", kicker: "", headline: "Bearing pulleys", cta: "View pulleys",
-    to: "/products?category=pulleys", image: "/images/hero/pulleys.webp", focus: 71, tone: "light" },
 ];
