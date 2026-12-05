@@ -87,7 +87,6 @@ const rawProducts = [
   { id: 38, name: "Top Shaft Pedestal 1", category: "pedestals", detail: "Top shaft bearing pedestal.", image: "/images/products/top-shaft-pedestal-1.webp" },
   { id: 39, name: "Top Shaft Pedestal 2", category: "pedestals", detail: "Top shaft bearing pedestal, alternate pattern.", image: "/images/products/top-shaft-pedestal-2.webp" },
   { id: 40, name: "Dead Eye Pedestal", category: "pedestals", detail: "Dead-eye pedestal for fixed-axle mounts.", image: "/images/products/dead-eye-pedestal.webp" },
-  { id: 41, name: "Mini Dead Eye Bearing Pedestal", category: "pedestals", detail: "Compact dead-eye bearing pedestal." },
   { id: 42, name: "Bearing Pedestal", category: "pedestals", detail: "General-purpose bearing pedestal casting.", image: "/images/products/bearing-pedestal.webp" },
 
   // ── pulleys ──────────────────────────────

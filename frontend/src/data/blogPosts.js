@@ -156,7 +156,7 @@ export const blogPosts = [
     category: "India",
     link: { to: "/contact", label: "Contact us" },
     answer:
-      "Buy concrete mixer spare parts in India directly from a manufacturer when you need matching fit, repeat supply and a part made to your sample. MP Brand, based in Ahmedabad, makes 72 mixer parts and supplies mixer makers, dealers and contractors across India.",
+      "Buy concrete mixer spare parts in India directly from a manufacturer when you need matching fit, repeat supply and a part made to your sample. MP Brand, based in Ahmedabad, makes 71 mixer parts and supplies mixer makers, dealers and contractors across India.",
     blocks: [
       { t: "h2", x: "Why buy from the manufacturer" },
       { t: "ul", x: [

@@ -5,7 +5,7 @@ export const SITE = {
   founded: 1990,
   relaunched: 2017,
   yearsExperience: "35+",
-  productCount: "72",
+  productCount: "71",
   phonePrimary: "+91 9824155389",
   phoneSecondary: "+91 9824155380",
   whatsappNumber: "919824155389",

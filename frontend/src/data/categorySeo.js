@@ -74,7 +74,7 @@ export const categorySeo = {
     title: "Concrete Mixer Bearing Pedestals and Yoke Pedestals | MP Brand",
     meta: "Bearing pedestals, yoke pedestals, hopper pedestals, dead eye pedestals and top shaft pedestals made in Ahmedabad.",
     h1: "Bearing pedestals",
-    answer: "A pedestal is the cast stand that holds a shaft bearing in place on a mixer. MP Brand makes yoke, Y, hopper, top shaft, dead eye, mini dead eye and standard bearing pedestals.",
+    answer: "A pedestal is the cast stand that holds a shaft bearing in place on a mixer. MP Brand makes yoke, Y, hopper, top shaft, dead eye and standard bearing pedestals.",
     keywords: "bearing pedestal concrete mixer, yoke pedestal, hopper pedestal, dead eye pedestal",
     faqs: [
       F("What is a dead eye pedestal?", "It is one of our pedestal types for mixer shafts. Send your sample or model and we will match it."),
