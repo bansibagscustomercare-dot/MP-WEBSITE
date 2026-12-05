@@ -5,6 +5,8 @@
 // focus    = horizontal % of the image to show on the narrow (closed) strip, so the product stays visible
 // tone     = "light" (dark text, for light photos) or "dark" (white text, for dark photos)
 export const heroSlides = [
+  { id: "machines", title: "Mixer Machines", kicker: "Manual and engine operated", headline: "Mixer machines", cta: "View machines",
+    to: "/products?category=machines", image: "/images/hero/machine.webp", focus: 78, tone: "light" },
   { id: "drums", title: "Drums", kicker: "", headline: "CI Miller mixer machine drum", cta: "View drums",
     to: "/products?category=drums", image: "/images/hero/drums.webp", focus: 71, tone: "light" },
   { id: "rings", title: "Miller & Sayaji Ring", kicker: "", headline: "85 teeth Sayaji Ring", cta: "View rings",

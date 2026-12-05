@@ -3,6 +3,18 @@
 const F = (q, a) => ({ q, a });
 
 export const categorySeo = {
+  machines: {
+    title: "Concrete Mixer Machine Manufacturer in Ahmedabad, India | MP Brand",
+    meta: "Buy manual and engine operated cement concrete mixer machines from MP Brand, Ahmedabad. For export we dismantle the machine and send it with all the parts required. Exported to Africa and the Middle East.",
+    h1: "Concrete mixer machines",
+    answer: "A concrete mixer machine mixes cement, sand and aggregate into concrete. MP Brand sells the complete cement concrete mixer machine in both manual and engine operated models, made in Ahmedabad. For export we can dismantle the machine and send it with all the parts required to assemble it at your site.",
+    keywords: "manual concrete mixer machine, engine operated concrete mixer machine, concrete mixer machine manufacturer India, cement concrete mixer machine, concrete mixer machine exporter, buy concrete mixer machine Ahmedabad, dismantled concrete mixer export, concrete mixer machine Africa",
+    faqs: [
+      F("Does MP Brand sell the complete mixer machine?", "Yes. We sell the complete cement concrete mixer machine, manual and engine operated, as well as its spare parts."),
+      F("Which types of mixer machine do you make?", "Manually operated and engine operated cement concrete mixer machines."),
+      F("Can the machine be exported?", "Yes. For export we dismantle the machine and send it with all the parts required to assemble it again."),
+    ],
+  },
   drums: {
     title: "Concrete Mixer Drums, Yokes and Drum Caps | MP Brand",
     meta: "Cast iron concrete mixer drums, Miller drums, yokes, drum caps and wire drums made in Ahmedabad. Supplied across India, exported to Africa and the Middle East.",

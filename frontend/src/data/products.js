@@ -3,6 +3,7 @@
 
 export const categories = [
   { id: "all", label: "All Products" },
+  { id: "machines", label: "Complete Machines" },
   { id: "drums", label: "Drums" },
   { id: "gears", label: "Gears" },
   { id: "shafts", label: "Shafts" },
@@ -19,6 +20,21 @@ export const categories = [
 ];
 
 const rawProducts = [
+
+  // ── complete machines ──────────────────────────────
+  {
+    id: 84, name: "Concrete Mixer Machine (Complete)", category: "machines",
+    detail: "Complete cement concrete mixer machine, made by MP Brand in Ahmedabad. Available in manual and engine operated models.",
+    image: "/images/products/concrete-mixer-machine.webp",
+    note: "For export we can dismantle the machine and send it with all the parts required to assemble it at your site.",
+    seoDesc: "Buy a complete cement concrete mixer machine from MP Brand, Ahmedabad, India, in manual and engine operated models. For export we dismantle the machine and ship it with all the parts required. Supplied across India, exported to Africa and the Middle East.",
+    faqs: [
+      { q: "Does MP Brand sell the complete concrete mixer machine?", a: "Yes. Besides spare parts, we sell the complete cement concrete mixer machine, made in Ahmedabad, in both manual and engine operated models." },
+      { q: "Do you make manual and engine operated mixer machines?", a: "Yes. We sell both the manually operated and the engine operated cement concrete mixer machine." },
+      { q: "Can you export the complete mixer machine?", a: "Yes. For export we can dismantle the machine and send it with all the parts required to assemble it again at your site." },
+      { q: "How do I get a quote for the mixer machine?", a: "Message us on WhatsApp at +91 9824155389 or email mpcementmixerparts@gmail.com with your country or city and quantity." },
+    ],
+  },
 
   // ── drums ──────────────────────────────
   { id: 1, name: "Drum & Yoke", category: "drums", detail: "Cast drum and yoke assembly for concrete mixers.", image: "/images/products/drum-yoke.webp" },

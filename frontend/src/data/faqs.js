@@ -13,6 +13,10 @@ export const faqJsonLd = (faqs) => ({
 
 export const homeFaqs = [
   {
+    q: "Does MP Brand sell the complete concrete mixer machine?",
+    a: "Yes. We sell the complete cement concrete mixer machine, in manual and engine operated models, as well as its spare parts. For export we can dismantle the machine and send it with all the parts required.",
+  },
+  {
     q: "What parts does MP Brand make for concrete mixers?",
     a: "We make drums, yokes, drum caps, ring gears (Miller and Sayaji 85 teeth), bevel gears, pinion and drum shafts, clutch cones, bearing pedestals, pulleys, rollers, brake parts, chain wheels, brackets and moulds.",
   },
@@ -35,6 +39,10 @@ export const homeFaqs = [
 ];
 
 export const exportFaqs = [
+  {
+    q: "Can you export the complete concrete mixer machine?",
+    a: "Yes. For export we can dismantle the machine and send it with all the parts required to assemble it again at your site.",
+  },
   {
     q: "Is MP Brand an exporter of concrete mixer parts from India?",
     a: "Yes. MP Brand exports concrete mixer spare parts from Ahmedabad, India to Africa and the Middle East, and also supplies customers across India.",
