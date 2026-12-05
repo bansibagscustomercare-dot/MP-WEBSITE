@@ -5,6 +5,7 @@ import SEO from "../components/SEO";
 import PageHeader from "../components/PageHeader";
 import WorldMap from "../components/WorldMap";
 import ScrollReveal from "../components/ScrollReveal";
+import DispatchVideos from "../components/DispatchVideos";
 import { SITE, whatsappChatURL } from "../data/site";
 import { categories, products } from "../data/products";
 
@@ -98,6 +99,15 @@ const Export = () => {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Dispatch videos */}
+      <section className="pb-12 md:pb-20" data-testid="export-dispatch">
+        <div className="container-mp">
+          <h2 className="h2-section">Export dispatch</h2>
+          <p className="lead mt-4 max-w-3xl">Loading parts into the container at our Ahmedabad unit.</p>
+          <div className="mt-8"><DispatchVideos /></div>
         </div>
       </section>
 
