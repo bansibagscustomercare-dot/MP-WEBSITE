@@ -30,13 +30,6 @@ const highlights = [
   { title: "Export ready — Africa and the Middle East", image: "/images/header-products.webp", to: "/contact" },
 ];
 
-const facts = [
-  { value: String(SITE.founded), label: "Founded in Ahmedabad" },
-  { value: SITE.yearsExperience, label: "Years of manufacturing" },
-  { value: SITE.productCount, label: "Precision cast parts" },
-  { value: "3", label: "Regions: India, Africa, Middle East" },
-];
-
 const Home = () => {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -111,6 +104,34 @@ const Home = () => {
       <HeroAccordion />
 
       {/* Main products */}
+      {/* Brand banner */}
+      <section className="bg-black text-white" data-testid="home-brand-banner">
+        <div className="container-mp py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7">
+            <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/70">MP Industries · Ahmedabad, India</div>
+            <h2 className="mt-3 font-display font-extrabold text-[34px] md:text-[52px] leading-[1.02]" style={{ color: "#fff" }}>
+              Cast iron mixer parts, made in India. Shipped to Africa and the Middle East.
+            </h2>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to="/export" className="btn-primary" data-testid="banner-export-cta">Export enquiry <ArrowRight size={18} strokeWidth={2.5} /></Link>
+              <Link to="/products" className="inline-flex items-center gap-2 px-[19px] py-3 border border-white text-white text-[14px] font-bold uppercase tracking-[0.04em] hover:bg-white hover:text-black transition-colors">View all products</Link>
+            </div>
+          </div>
+          <div className="lg:col-span-5 grid grid-cols-3 border-t border-l border-white/25">
+            {[
+              [SITE.yearsExperience, "Years in business"],
+              [SITE.productCount, "Precision cast parts"],
+              ["3", "Regions: India, Africa, Middle East"],
+            ].map(([v, l]) => (
+              <div key={l} className="p-4 md:p-6 border-r border-b border-white/25">
+                <div className="font-display font-extrabold text-[40px] md:text-[56px] leading-none">{v}</div>
+                <div className="mt-2 text-[11px] md:text-[12px] font-bold uppercase tracking-[0.06em] text-white/70">{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="pt-12 md:pt-16 pb-6 md:pb-10" data-testid="home-featured">
         <div className="container-mp">
           <div className="flex items-end justify-between gap-4 mb-6">
@@ -210,26 +231,12 @@ const Home = () => {
       </section>
 
       {/* Facts */}
-      <section className="pb-10 md:pb-20" data-testid="home-facts">
-        <div className="container-mp">
-          <h2 className="h2-section mb-6">MP Industries in numbers</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline">
-            {facts.map((f) => (
-              <div key={f.label} className="p-6 md:p-8 border-r border-b border-hairline">
-                <div className="font-display font-extrabold text-[52px] md:text-[64px] leading-none text-black">{f.value}</div>
-                <div className="mt-3 text-[14px] font-bold uppercase tracking-[0.06em] text-[#3A3F45]">{f.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Reach */}
       <section className="pb-14 md:pb-20 max-md:hidden" data-testid="home-reach">
         <div className="container-mp">
           <h2 className="h2-section">Trusted across borders</h2>
           <p className="lead mt-4 max-w-3xl">
-            From construction sites in Maharashtra to OEM workshops in Nairobi and Dubai — MP Industries components keep mixers running.
+            Supplying mixer makers, dealers and contractors across India, with exports to Africa and the Middle East.
           </p>
           <div className="mt-8">
             <WorldMap />
