@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ChevronRight, MessageCircle, Phone } from "lucide-react";
 import SEO from "../components/SEO";
 import ProductCard from "../components/ProductCard";
+import Faq from "../components/Faq";
+import { faqJsonLd } from "../data/faqs";
 import InquiryModal from "../components/InquiryModal";
 import NotFound from "./NotFound";
 import { getProductBySlug, getRelatedProducts, categoryLabel } from "../data/products";
@@ -22,10 +24,17 @@ const ProductDetail = () => {
   const image = product.image
     ? (product.image.startsWith("http") ? product.image : `${SITE.domain}${product.image}`)
     : `${SITE.domain}/logo.png`;
-  const waText = `Hi MP Industries! I am interested in ${product.name}. Please share details and price.`;
+  const waText = `Hi MP Brand! I am interested in ${product.name}. Please share details and price.`;
   const waUrl = whatsappChatURL(waText);
   const tel = `tel:${SITE.phonePrimary.replace(/\s+/g, "")}`;
   const sku = `MP-${String(product.id).padStart(3, "0")}`;
+
+  const faqs = [
+    { q: `What is ${product.name}?`, a: `${product.detail} It is made by ${SITE.name} in Ahmedabad for concrete mixer machines.` },
+    { q: `What material is the ${product.name} made of?`, a: "Cast iron as standard. We can also make it in mild steel (MS) or another material as you require." },
+    { q: `Can you make ${product.name} from a sample or drawing?`, a: "Yes. Send a sample, drawing or clear photos with the key dimensions and tooth count, and we will make the part to match." },
+    { q: `Do you supply ${product.name} in India and for export?`, a: `Yes. We supply across India and export to Africa and the Middle East. Message ${SITE.phonePrimary} on WhatsApp or email ${SITE.email} for a quote.` },
+  ];
 
   const orgRef = { "@type": "Organization", name: SITE.name, url: SITE.domain };
   const jsonLd = [
@@ -41,8 +50,10 @@ const ProductDetail = () => {
       url,
       brand: { "@type": "Brand", name: SITE.name },
       manufacturer: orgRef,
+      material: "Cast iron (mild steel or other material on request)",
       // No price is published, so no "offers" block (prices are on request).
     },
+    faqJsonLd(faqs),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -58,9 +69,9 @@ const ProductDetail = () => {
   return (
     <>
       <SEO
-        title={`${product.name} | ${cat} — MP Industries, Ahmedabad`}
-        description={`${product.name}: ${product.detail} Cast iron mixer machine part by MP Industries, Ahmedabad. Supplied across India. Get a quote on WhatsApp.`}
-        keywords={`${product.name}, ${cat.toLowerCase()}, concrete mixer parts, mixer spare parts India, MP Industries`}
+        title={`${product.name} | Concrete Mixer Part | ${SITE.name}`}
+        description={`${product.name}: ${product.detail} Made in cast iron by ${SITE.name}, Ahmedabad, to your sample or drawing. Supplied across India, exported to Africa and the Middle East.`}
+        keywords={`${product.name}, ${product.name} manufacturer, ${cat.toLowerCase()} concrete mixer, concrete mixer spare parts India, concrete mixer parts exporter, ${SITE.name}`}
         path={path}
         ogImage={image}
         jsonLd={jsonLd}
@@ -81,9 +92,9 @@ const ProductDetail = () => {
             {/* Image */}
             <div className="bg-white aspect-[3/2] flex items-center justify-center border border-hairline relative">
               {product.image ? (
-                <img src={product.image} alt={product.name} className="absolute inset-0 w-full h-full object-contain" />
+                <img src={product.image} alt={`${product.name} for concrete mixer, ${SITE.name}`} className="absolute inset-0 w-full h-full object-contain" />
               ) : (
-                <img src="/logo.png" alt="MP Industries logo" style={{ width: "40%", height: "auto", objectFit: "contain", opacity: 0.12 }} />
+                <img src="/logo.png" alt="MP Brand logo" style={{ width: "40%", height: "auto", objectFit: "contain", opacity: 0.12 }} />
               )}
             </div>
 
@@ -135,6 +146,17 @@ const ProductDetail = () => {
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="pb-10 md:pb-14" data-testid="product-faq">
+        <div className="container-mp">
+          <p className="max-w-3xl text-[16px] leading-relaxed text-[#3A3F45]">
+            {product.name} is made in cast iron as standard, or in mild steel or another material to your requirement.
+            Send a sample or drawing for a quote. Supplied across India and exported to Africa and the Middle East.
+          </p>
+          <h2 className="h2-section mt-8 mb-4">{product.name}: common questions</h2>
+          <Faq faqs={faqs} id="product-faq-list" />
         </div>
       </section>
 

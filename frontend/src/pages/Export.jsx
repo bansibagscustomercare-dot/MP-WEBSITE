@@ -6,14 +6,17 @@ import PageHeader from "../components/PageHeader";
 import WorldMap from "../components/WorldMap";
 import ScrollReveal from "../components/ScrollReveal";
 import DispatchVideos from "../components/DispatchVideos";
+import FactoryGallery from "../components/FactoryGallery";
+import Faq from "../components/Faq";
+import { faqJsonLd, exportFaqs } from "../data/faqs";
 import { SITE, whatsappChatURL } from "../data/site";
 import { categories, products } from "../data/products";
 
 const steps = [
-  ["01", "Send your enquiry", "Tell us the part, quantity and destination country. A photo or drawing helps."],
-  ["02", "Get a quote", "We reply with price and part details for your order."],
-  ["03", "Confirm the order", "We confirm specifications with you before we start."],
-  ["04", "Dispatch", "We pack the order and share the shipping details with you."],
+  ["01", "Send your enquiry", "Send the part name, tooth count or a sample photo or drawing on WhatsApp or email."],
+  ["02", "Get a quote", "We confirm the part, material and quantity and send a quote."],
+  ["03", "We manufacture", "Parts are made at our Ahmedabad unit to your sample or drawing."],
+  ["04", "Pack and dispatch", "We pack, load and dispatch by container. The videos above show real loadings."],
 ];
 
 const inputCls =
@@ -25,7 +28,7 @@ const Export = () => {
 
   const body = () =>
     [
-      "Export enquiry — MP Industries",
+      "Export enquiry — MP Brand",
       `Name: ${f.name || "-"}`,
       `Company: ${f.company || "-"}`,
       `Country: ${f.country || "-"}`,
@@ -40,26 +43,38 @@ const Export = () => {
     .map((c) => ({ ...c, count: products.filter((p) => p.category === c.id).length }))
     .filter((c) => c.count > 0);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: "Export — MP Industries",
-    url: `${SITE.domain}/export`,
-    about: "Export of cast iron concrete mixer machine parts from Ahmedabad, India to Africa and the Middle East",
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: "Export concrete mixer parts from India | MP Brand",
+      url: `${SITE.domain}/export`,
+      about: "Export of cast iron concrete mixer spare parts from Ahmedabad, India to Africa and the Middle East",
+    },
+    faqJsonLd(exportFaqs),
+    ...[1, 2, 3, 4].map((n, i) => ({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: ["Lifting a mixer drum into the container", "Loading the container", "Getting parts ready", "Container ready for loading"][i],
+      description: "Export dispatch of concrete mixer parts at the MP Brand factory in Ahmedabad.",
+      thumbnailUrl: `${SITE.domain}/images/export/dispatch-${n}.webp`,
+      contentUrl: `${SITE.domain}/videos/dispatch-${n}.mp4`,
+      uploadDate: "2026-12-05",
+    })),
+  ];
 
   return (
     <>
       <SEO
-        title="Export Concrete Mixer Parts from India | MP Industries, Ahmedabad"
-        description="MP Industries exports cast iron concrete mixer machine parts from Ahmedabad, India to Africa and the Middle East. Send an export enquiry for drums, gears, shafts, yokes, pedestals and more."
-        keywords="concrete mixer parts exporter India, mixer spare parts export Africa, cast iron mixer parts Middle East, MP Industries export"
+        title="Concrete Mixer Parts Exporter from India | Africa and Middle East | MP Brand"
+        description="MP Brand exports cast iron concrete mixer parts from Ahmedabad to Africa and the Middle East. Drums, ring gears, shafts, yokes and more. Send a sample or drawing for a quote."
+        keywords="concrete mixer parts exporter India, concrete mixer spare parts supplier Africa, concrete mixer parts Middle East, cast iron mixer parts exporter, Indian mixer spare parts exporter, Miller Sayaji ring gear export, mixer drum exporter"
         path="/export"
         jsonLd={jsonLd}
       />
 
       <PageHeader
-        image="/images/header-about.webp"
+        image="/images/header-export.webp"
         eyebrow="Export"
         title="From Ahmedabad to Africa and the Middle East."
         subtext="Cast iron concrete mixer parts, supplied to buyers outside India."
@@ -71,7 +86,9 @@ const Export = () => {
         <div className="container-mp">
           <h2 className="h2-section">Where we supply</h2>
           <p className="lead mt-4 max-w-3xl">
-            Based in Ahmedabad since {SITE.founded}. We supply mixer makers, dealers and contractors across India, and export to Africa and the Middle East.
+            MP Brand is an Indian exporter of concrete mixer spare parts, shipping from Ahmedabad to buyers in Africa and the Middle East.
+            We make 72 cast iron and steel parts, including drums, ring gears, shafts and yokes, and we are GST and IEC registered.
+            Send us a sample, drawing or photo with the part name and we will quote.
           </p>
           <div className="mt-8">
             <WorldMap />
@@ -102,6 +119,15 @@ const Export = () => {
         </div>
       </section>
 
+      {/* Our factory */}
+      <section className="pb-12 md:pb-20" data-testid="export-factory">
+        <div className="container-mp">
+          <h2 className="h2-section">See where your parts are made</h2>
+          <p className="lead mt-4 max-w-3xl">Real photos of our Ahmedabad factory.</p>
+          <div className="mt-8"><FactoryGallery ids={[0, 2]} /></div>
+        </div>
+      </section>
+
       {/* Dispatch videos */}
       <section className="pb-12 md:pb-20" data-testid="export-dispatch">
         <div className="container-mp">
@@ -126,6 +152,31 @@ const Export = () => {
               </ScrollReveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Who we supply + documents + FAQ */}
+      <section className="pb-12 md:pb-20" data-testid="export-faq">
+        <div className="container-mp">
+          <div className="grid gap-8 md:grid-cols-2">
+            <div>
+              <h2 className="h2-section">Who we supply</h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-[#3A3F45]">
+                Concrete mixer manufacturers, spare-part dealers, importers and contractors who need replacement parts for mixer machines.
+                Many buyers run Indian-pattern mixers such as Miller and Sayaji types and need matching drums, rings and gears.
+                Parts are made in cast iron as standard, or in mild steel or another material to your requirement.
+              </p>
+            </div>
+            <div>
+              <h2 className="h2-section">Documents we hold</h2>
+              <p className="mt-4 text-[17px] leading-relaxed text-[#3A3F45]">
+                GST and IEC registered, and we share the certificates on request. The IEC is the Importer-Exporter Code issued in India for international trade.
+                Tell us your country and port and we will handle the export paperwork with you.
+              </p>
+            </div>
+          </div>
+          <h2 className="h2-section mt-12 mb-4">Export FAQ</h2>
+          <Faq faqs={exportFaqs} id="export-faq-list" />
         </div>
       </section>
 
@@ -177,7 +228,7 @@ const Export = () => {
           <div className="flex items-center gap-6">
             <img src="/metro-logo.webp" alt="Metro Engineering" style={{ height: 56, width: "auto" }} />
             <p className="max-w-xl text-[16px] leading-relaxed text-[#3A3F45]">
-              MP Industries is part of Metro Engineering.
+              MP Brand is part of Metro Engineering.
             </p>
           </div>
           <a href={SITE.metroUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary self-start md:self-auto" data-testid="export-metro-link">

@@ -6,7 +6,7 @@ import SEO from "../components/SEO";
 const NotFound = () => (
   <>
     <SEO
-      title="Page Not Found | MP Industries"
+      title="Page Not Found | MP Brand"
       description="The page you're looking for doesn't exist. Browse our products or return home."
       path="/404"
     />
@@ -14,7 +14,7 @@ const NotFound = () => (
       <div className="container-mp text-center py-16">
         <img
           src="/logo.png"
-          alt="MP Industries logo"
+          alt="MP Brand logo"
           style={{ height: 64, width: "auto", objectFit: "contain", display: "block", margin: "0 auto 24px" }}
         />
         <div

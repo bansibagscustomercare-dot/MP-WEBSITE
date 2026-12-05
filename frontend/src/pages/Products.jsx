@@ -2,11 +2,14 @@ import React, { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search, X, MessageCircle } from "lucide-react";
 import SEO from "../components/SEO";
+import Faq from "../components/Faq";
+import { categorySeo } from "../data/categorySeo";
+import { faqJsonLd } from "../data/faqs";
 import PageHeader from "../components/PageHeader";
 import ProductCard from "../components/ProductCard";
 import InquiryModal from "../components/InquiryModal";
 import { products, categories } from "../data/products";
-import { whatsappChatURL } from "../data/site";
+import { SITE, whatsappChatURL } from "../data/site";
 
 const Products = () => {
   const [query, setQuery] = useState("");
@@ -35,21 +38,46 @@ const Products = () => {
     });
   }, [query, category]);
 
+  const cs = category !== "all" ? categorySeo[category] : null;
+  const catJsonLd = cs
+    ? [
+        faqJsonLd(cs.faqs),
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.domain}/` },
+            { "@type": "ListItem", position: 2, name: "Products", item: `${SITE.domain}/products` },
+            { "@type": "ListItem", position: 3, name: cs.h1, item: `${SITE.domain}/products?category=${category}` },
+          ],
+        },
+      ]
+    : undefined;
+
   return (
     <>
       <SEO
-        title="Products | 69+ Concrete Mixer Machine Parts — MP Industries"
-        description="Browse 69+ concrete mixer machine parts from MP Industries: drums, gears, shafts, bearings, pulleys, clutch and brake assemblies. Live search and instant WhatsApp inquiry."
-        keywords="mixer parts catalog, concrete mixer drum, mixer bevel gear, mixer ring gear, mixer pulley, mixer clutch, mixer bearing, mixer pinion shaft, mixer spare parts India"
-        path="/products"
+        title={cs ? cs.title : "Concrete Mixer Spare Parts Catalogue, 72 Parts | MP Brand"}
+        description={
+          cs
+            ? cs.meta
+            : "Browse 72 concrete mixer spare parts from MP Brand: drums, ring gears, shafts, bearings, pedestals, pulleys, clutch and brake parts. Supplied across India, exported to Africa and the Middle East."
+        }
+        keywords={
+          cs
+            ? `${cs.keywords}, concrete mixer spare parts India, MP Brand`
+            : "mixer parts catalogue, concrete mixer drum, mixer bevel gear, mixer ring gear, mixer pulley, mixer clutch, mixer bearing, mixer pinion shaft, concrete mixer spare parts India, mixer parts supplier Ahmedabad"
+        }
+        path={cs ? `/products?category=${category}` : "/products"}
+        jsonLd={catJsonLd}
       />
 
       <PageHeader
         testId="products-header"
         image="/images/header-products.webp"
         eyebrow="Catalog"
-        title="Our Products."
-        subtext="Precision-engineered concrete mixer machine parts. 69+ components for every application."
+        title={cs ? `${cs.h1}.` : "Our Products."}
+        subtext={cs ? cs.answer : "Precision-engineered concrete mixer spare parts. 72 components for every application."}
       />
 
       <section
@@ -108,7 +136,7 @@ const Products = () => {
                 Try a different search or contact us directly — we'll help you find the right part.
               </p>
               <a
-                href={whatsappChatURL("Hi MP Industries! I am looking for a specific part. Can you help?")}
+                href={whatsappChatURL("Hi MP Brand! I am looking for a specific part. Can you help?")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex items-center gap-2 px-5 py-3 font-bold uppercase tracking-wide text-white"
@@ -139,6 +167,18 @@ const Products = () => {
           )}
         </div>
       </section>
+
+      {cs && (
+        <section className="pb-12 md:pb-20" data-testid="category-faq">
+          <div className="container-mp">
+            <h2 className="h2-section mb-4">{cs.h1}: common questions</h2>
+            <Faq faqs={cs.faqs} id="category-faq-list" />
+            <p className="mt-6 text-[16px] text-[#3A3F45]">
+              Made in cast iron as standard, or in mild steel or other material to your requirement. Send a sample or drawing for a quote.
+            </p>
+          </div>
+        </section>
+      )}
 
       <InquiryModal
         open={!!inquiryProduct}

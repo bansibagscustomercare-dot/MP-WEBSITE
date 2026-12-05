@@ -5,6 +5,8 @@ import {
   OctagonX, Link2, Wrench, Hammer, Layers, Grid2x2,
 } from "lucide-react";
 import SEO from "../components/SEO";
+import Faq from "../components/Faq";
+import { faqJsonLd, homeFaqs } from "../data/faqs";
 import HeroAccordion from "../components/HeroAccordion";
 import WorldMap from "../components/WorldMap";
 import ScrollReveal from "../components/ScrollReveal";
@@ -25,9 +27,9 @@ const featuredSlugs = [
 const featured = featuredSlugs.map(getProductBySlug).filter(Boolean);
 
 const highlights = [
-  { title: "Direct manufacturer — no middleman", image: "/about-workshop.webp", to: "/about" },
-  { title: "Pan-India supply to dealers and OEMs", image: "/workshop.webp", to: "/products" },
-  { title: "Export ready — Africa and the Middle East", image: "/images/header-products.webp", to: "/contact" },
+  { title: "Direct manufacturer — no middleman", image: "/images/factory/floor-1.webp", to: "/about" },
+  { title: "Pan-India supply to dealers and OEMs", image: "/images/factory/stores.webp", to: "/products" },
+  { title: "Export ready — Africa and the Middle East", image: "/images/export/dispatch-1.webp", to: "/export" },
 ];
 
 const facts = [
@@ -43,11 +45,12 @@ const Home = () => {
     "@graph": [
       {
         "@type": "Organization",
-        name: "MP Industries",
+        name: "MP Brand",
         url: SITE.domain,
         logo: `${SITE.domain}/logo.png`,
         foundingDate: String(SITE.founded),
         slogan: SITE.tagline,
+        parentOrganization: { "@type": "Organization", name: "Metro Engineering", url: SITE.metroUrl },
         sameAs: [],
         contactPoint: [{
           "@type": "ContactPoint",
@@ -61,11 +64,12 @@ const Home = () => {
       {
         "@type": "LocalBusiness",
         "@id": `${SITE.domain}/#localbusiness`,
-        name: "MP Industries",
+        name: "MP Brand",
         image: `${SITE.domain}/logo.png`,
         telephone: SITE.phonePrimary,
         email: SITE.email,
-        priceRange: "$$",
+        areaServed: ["India", "Africa", "Middle East"],
+        description: "Manufacturer and exporter of cast iron concrete mixer spare parts in Ahmedabad, India.",
         address: {
           "@type": "PostalAddress",
           streetAddress: "9D, E Subhash Industrial Estate, Near Sindhwai Mata Mandir, CTM Ramol Road",
@@ -76,15 +80,16 @@ const Home = () => {
         },
         url: SITE.domain,
       },
+      { ...faqJsonLd(homeFaqs), "@context": undefined },
     ],
   };
 
   return (
     <>
       <SEO
-        title="MP Industries | Concrete Mixer Machine Parts Manufacturer — Ahmedabad, India"
-        description="MP Industries — manufacturing 69+ precision concrete mixer machine parts since 1990. Pan-India supply. Export to Africa & Middle East. Built for the machines that build India."
-        keywords="concrete mixer parts, cement mixer machine parts, drum & yoke manufacturer, bevel gear, mixer ring gear, mixer pulley, Ahmedabad mixer parts, mixer machine spare parts India, OEM mixer parts, mixer parts export Africa, Middle East mixer supplier"
+        title="Concrete Mixer Spare Parts Manufacturer in India | MP Brand, Ahmedabad"
+        description="MP Brand makes cast iron concrete mixer parts in Ahmedabad: drums, ring gears, shafts, yokes, pedestals and pulleys. 35+ years. Supplied across India, exported to Africa and the Middle East."
+        keywords="concrete mixer spare parts manufacturer, concrete mixer parts India, cement mixer machine parts, concrete mixer parts exporter India, Miller ring gear 85 teeth, Sayaji ring gear, mixer drum, mixer yoke, bearing pedestal, concrete mixer parts Ahmedabad, mixer spare parts Africa, concrete mixer parts Middle East"
         path="/"
         jsonLd={jsonLd}
       />
@@ -142,11 +147,10 @@ const Home = () => {
       <section className="section max-md:hidden" data-testid="home-intro">
         <div className="container-mp">
           <ScrollReveal>
-            <h1 className="h1-hero max-w-3xl" data-testid="home-h1">The MP Industries range</h1>
+            <h1 className="h1-hero max-w-3xl" data-testid="home-h1">Cast iron parts for concrete mixer machines</h1>
             <p className="lead mt-6 max-w-3xl">
-              For more than three decades, MP Industries has manufactured precision cast iron parts for cement concrete
-              mixer machines in Ahmedabad — supplied to manufacturers, dealers and contractors across India, Africa and the
-              Middle East. {SITE.tagline}.
+              MP Brand is an Ahmedabad-based manufacturer of concrete mixer spare parts, a brand of Metro Engineering.
+              Supplied to mixer makers, dealers and contractors across India, and exported to Africa and the Middle East. {SITE.tagline}.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/products" className="btn-primary" data-testid="hero-cta-products">Explore products <ArrowRight size={18} strokeWidth={2.5} /></Link>
@@ -212,7 +216,7 @@ const Home = () => {
       {/* Facts */}
       <section className="pb-10 md:pb-20" data-testid="home-facts">
         <div className="container-mp">
-          <h2 className="h2-section mb-6">MP Industries in numbers</h2>
+          <h2 className="h2-section mb-6">MP Brand in numbers</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline">
             {facts.map((f) => (
               <div key={f.label} className="p-6 md:p-8 border-r border-b border-hairline">
@@ -234,6 +238,27 @@ const Home = () => {
           <div className="mt-8">
             <WorldMap />
           </div>
+        </div>
+      </section>
+
+      {/* Answer + FAQ (visible on all devices; also sent as FAQPage schema) */}
+      <section className="pb-12 md:pb-20" data-testid="home-faq">
+        <div className="container-mp">
+          <h2 className="h2-section">Concrete mixer parts from MP Brand</h2>
+          <p className="lead mt-4 max-w-3xl">
+            MP Brand is an Ahmedabad-based manufacturer of concrete mixer spare parts. We make 72 cast iron and steel parts,
+            including mixer drums, Miller and Sayaji ring gears, bevel and drum shafts, yokes, bearing pedestals and pulleys.
+            Founded in 1990 and part of Metro Engineering, we supply mixer makers, dealers and contractors across India and
+            export to Africa and the Middle East. GST and IEC registered.
+          </p>
+          <ul className="mt-6 grid gap-3 md:grid-cols-2 max-w-4xl text-[16px] text-[#3A3F45]">
+            <li><strong className="text-black">35+ years of manufacturing.</strong> Founded 1990, relaunched 2017.</li>
+            <li><strong className="text-black">Wide range.</strong> 72 mixer parts from one supplier.</li>
+            <li><strong className="text-black">Made to your requirement.</strong> Cast iron as standard, mild steel or other material on request.</li>
+            <li><strong className="text-black">Domestic and export.</strong> Pan-India supply, container exports to Africa and the Middle East.</li>
+          </ul>
+          <h2 className="h2-section mt-12 mb-4">Frequently asked questions</h2>
+          <Faq faqs={homeFaqs} id="home-faq-list" />
         </div>
       </section>
 

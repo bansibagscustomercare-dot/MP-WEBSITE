@@ -3,15 +3,16 @@ import { Phone, Mail, MapPin, MessageCircle, Clock } from "lucide-react";
 import SEO from "../components/SEO";
 import PageHeader from "../components/PageHeader";
 import ScrollReveal from "../components/ScrollReveal";
+import FactoryGallery from "../components/FactoryGallery";
 import { SITE, whatsappChatURL } from "../data/site";
 
 const Contact = () => {
   return (
     <>
       <SEO
-        title="Contact MP Industries | Ahmedabad — Concrete Mixer Parts Manufacturer"
-        description="Get in touch with MP Industries, Ahmedabad. Two-phone direct line, WhatsApp chat, email and Google Maps location. Fast responses for product inquiries and bulk orders."
-        keywords="MP Industries contact, mixer parts supplier Ahmedabad, mixer parts WhatsApp, concrete mixer parts India phone"
+        title="Contact MP Brand | Ahmedabad — Concrete Mixer Parts Manufacturer"
+        description="Get in touch with MP Brand, Ahmedabad. Two-phone direct line, WhatsApp chat, email and Google Maps location. Fast responses for product inquiries and bulk orders."
+        keywords="MP Brand contact, mixer parts supplier Ahmedabad, mixer parts WhatsApp, concrete mixer parts India phone"
         path="/contact"
       />
 
@@ -115,7 +116,7 @@ const Contact = () => {
               data-testid="contact-map"
             >
               <iframe
-                title="MP Industries — Ahmedabad location"
+                title="MP Brand — Ahmedabad location"
                 src={SITE.mapEmbed}
                 width="100%"
                 height="100%"
@@ -126,6 +127,14 @@ const Contact = () => {
               />
             </div>
           </ScrollReveal>
+        </div>
+      </section>
+
+      <section className="bg-white-section" data-testid="contact-factory">
+        <div className="container-mp section">
+          <h2 className="h2-section">Our factory in Ahmedabad</h2>
+          <p className="lead mt-4 max-w-3xl">{SITE.addressFull}</p>
+          <div className="mt-8"><FactoryGallery ids={[3, 0]} /></div>
         </div>
       </section>
     </>

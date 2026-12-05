@@ -6,10 +6,11 @@ import PageHeader from "../components/PageHeader";
 import Timeline from "../components/Timeline";
 import ScrollReveal from "../components/ScrollReveal";
 import FactoryVideos from "../components/FactoryVideos";
+import FactoryGallery from "../components/FactoryGallery";
 
 const stats = [
   { value: "35+", label: "Years in Business" },
-  { value: "69+", label: "Products" },
+  { value: "72", label: "Products" },
   { value: "Pan-India", label: "Supply Network" },
   { value: "3", label: "Continents Served" },
 ];
@@ -18,8 +19,8 @@ const milestones = [
   {
     year: "1990",
     title: "The Beginning",
-    desc: "MP Industries founded in Ahmedabad. Precision parts for cement concrete mixer machines.",
-    popover: "MP Industries founded in Ahmedabad. Started manufacturing precision parts for cement concrete mixer machines from a single workshop.",
+    desc: "MP Brand founded in Ahmedabad. Precision parts for cement concrete mixer machines.",
+    popover: "MP Brand founded in Ahmedabad. Started manufacturing precision parts for cement concrete mixer machines from a single workshop.",
     pill: "1st Generation",
   },
   {
@@ -38,8 +39,8 @@ const milestones = [
   {
     year: "2022",
     title: "Machinery Upgrade",
-    desc: "Invested in advanced manufacturing equipment. Elevated precision and production capacity across all 69+ product lines.",
-    popover: "Invested in advanced CNC and casting equipment. Lifted production capacity and tolerances across the full 69+ product catalog.",
+    desc: "Invested in advanced manufacturing equipment. Elevated precision and production capacity across all 72 product lines.",
+    popover: "Invested in advanced CNC and casting equipment. Lifted production capacity and tolerances across the full 72 product catalog.",
   },
   {
     year: "2026",
@@ -54,15 +55,15 @@ const About = () => {
   return (
     <>
       <SEO
-        title="About MP Industries | 35+ Years Manufacturing Mixer Parts in Ahmedabad"
-        description="Established 1990. Acquired & relaunched 2017. MP Industries manufactures 69+ precision concrete mixer machine parts in Ahmedabad — trusted by OEMs and dealers across India, Africa and the Middle East."
-        keywords="MP Industries Ahmedabad, mixer parts manufacturer history, concrete mixer parts company, registered mixer parts brand"
+        title="About MP Brand | 35+ Years Manufacturing Mixer Parts in Ahmedabad"
+        description="Established 1990. Acquired & relaunched 2017. MP Brand manufactures 72 precision concrete mixer machine parts in Ahmedabad — trusted by OEMs and dealers across India, Africa and the Middle East."
+        keywords="MP Brand Ahmedabad, mixer parts manufacturer history, concrete mixer parts company, registered mixer parts brand"
         path="/about"
       />
 
       <PageHeader
         image="/images/header-about.webp"
-        eyebrow="About MP Industries"
+        eyebrow="About MP Brand"
         title="35+ Years of Precision."
         subtext="Trusted by manufacturers, dealers and contractors across India, Africa and the Middle East."
       />
@@ -81,7 +82,7 @@ const About = () => {
               style={{ color: "#3D3D3D", fontSize: 15, lineHeight: 1.7 }}
             >
               <p>
-                MP Industries was founded in 1990 in Ahmedabad and has been manufacturing
+                MP Brand was founded in 1990 in Ahmedabad and has been manufacturing
                 precision parts for cement concrete mixer machines for over three decades.
                 Our reputation rests on quality, reliability and consistency.
               </p>
@@ -187,7 +188,7 @@ const About = () => {
               }}
             >
               From a single workshop in Ahmedabad to a pan-India supply network and
-              international export — MP Industries has been building the parts that
+              international export — MP Brand has been building the parts that
               keep India's construction moving.
             </p>
           </div>
@@ -216,7 +217,7 @@ const About = () => {
         <div className="container-mp section">
           <ScrollReveal className="text-center max-w-2xl mx-auto mb-10">
             <div className="eyebrow" style={{ display: "inline-flex" }}>Our Leadership</div>
-            <h2 className="h1-section mt-3">The People Behind MP Industries</h2>
+            <h2 className="h1-section mt-3">The People Behind MP Brand</h2>
             <p className="lead mt-3">
               Three generations of manufacturing expertise, guided by a commitment to
               quality and long-term partnerships.
@@ -234,7 +235,7 @@ const About = () => {
                    styled as circle: border-radius:50%, width/height 96px,
                    border:3px solid #C04028, object-fit:cover */
                 message:
-                  "MP Industries was built on one simple belief — if a part carries our name, it has to be right. Over three decades, we have supplied components to hundreds of manufacturers across India and abroad, and that belief has never changed. What started as a small workshop in Ahmedabad has grown into a business that reaches Africa and the Middle East — but the commitment to precision and reliability remains the same as day one.",
+                  "MP Brand was built on one simple belief — if a part carries our name, it has to be right. Over three decades, we have supplied components to hundreds of manufacturers across India and abroad, and that belief has never changed. What started as a small workshop in Ahmedabad has grown into a business that reaches Africa and the Middle East — but the commitment to precision and reliability remains the same as day one.",
               },
               {
                 name: "Mitesh Patel",
@@ -243,7 +244,7 @@ const About = () => {
                 /* When real photo is provided, replace the initials circle with:
                    <img src="/images/mitesh-patel.jpg" alt="Mitesh Patel" /> */
                 message:
-                  "I grew up around these machines and these parts. Taking over meant understanding not just the products, but the trust our customers place in us every time they place an order. My focus has been on modernising our operations, expanding our reach, and making MP Industries the first name that comes to mind when someone needs a concrete mixer part — anywhere in India or overseas.",
+                  "I grew up around these machines and these parts. Taking over meant understanding not just the products, but the trust our customers place in us every time they place an order. My focus has been on modernising our operations, expanding our reach, and making MP Brand the first name that comes to mind when someone needs a concrete mixer part — anywhere in India or overseas.",
               },
             ].map((d, i) => (
               <ScrollReveal
@@ -331,7 +332,7 @@ const About = () => {
                     color: "#3D3D3D",
                   }}
                 >
-                  MP Industries
+                  MP Brand
                 </div>
 
                 <div
@@ -386,7 +387,8 @@ const About = () => {
           <div className="eyebrow">On the Shop Floor</div>
           <h2 className="h1-section mt-3">Made in our own workshop.</h2>
           <p className="lead mt-4 max-w-3xl">From casting to finishing and machining, every part is handled at our Ahmedabad unit.</p>
-          <div className="mt-8"><FactoryVideos ids={[1, 4]} /></div>
+          <div className="mt-8"><FactoryGallery /></div>
+          <div className="mt-6"><FactoryVideos ids={[1, 4, 5, 6]} cols="sm:grid-cols-2" /></div>
         </div>
       </section>
 
@@ -395,7 +397,7 @@ const About = () => {
         <div className="container-mp section">
           <ScrollReveal>
             <div className="eyebrow">What We Make</div>
-            <h2 className="h1-section mt-3">69+ precision-engineered components.</h2>
+            <h2 className="h1-section mt-3">72 precision-engineered components.</h2>
             <p className="lead mt-3 max-w-3xl">
               From drums and yokes to gears, bearings, clutch systems, shafts, and pulleys —
               covering virtually every mechanical need of a concrete mixer machine.
@@ -457,7 +459,7 @@ const About = () => {
             {[
               { icon: BadgeCheck, label: "Registered ® Trademark" },
               { icon: ShieldCheck, label: "35+ Years Experience" },
-              { icon: Factory, label: "69+ Products" },
+              { icon: Factory, label: "72 Products" },
               { icon: Globe2, label: "Pan-India + Export" },
               { icon: Users, label: "Direct Manufacturer" },
             ].map(({ icon: Icon, label }, i) => (
