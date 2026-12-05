@@ -34,6 +34,7 @@ export const Footer = () => {
             <ul className="mt-4 space-y-3">
               <li><Link to="/about" className={colLink} data-testid="footer-link-about-us">About us</Link></li>
               <li><Link to="/export" className={colLink}>Export</Link></li>
+              <li><Link to="/blog" className={colLink}>Guides</Link></li>
               <li><Link to="/about" className={colLink}>Our journey</Link></li>
               <li><Link to="/about" className={colLink}>Leadership</Link></li>
               <li><Link to="/contact" className={colLink} data-testid="footer-link-contact">Contact</Link></li>
@@ -50,7 +51,7 @@ export const Footer = () => {
           <div className="col-span-2 lg:col-span-2">
             <h4 className={colTitle}>Visit us</h4>
             <address className="mt-4 not-italic text-[14px] leading-relaxed text-white/85 max-w-sm">
-              MP Industries®<br />{SITE.addressFull}
+              MP Brand®<br />{SITE.addressFull}
             </address>
             <a href={whatsappChatURL()} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">Chat on WhatsApp</a>
           </div>
@@ -58,14 +59,14 @@ export const Footer = () => {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-6 border-t border-white/20">
           <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="MP Industries logo" style={{ height: 36, width: "auto" }} />
-            <span className="font-display font-bold text-[22px] tracking-wide">MP INDUSTRIES</span>
+            <img src="/logo.png" alt="MP Brand logo" style={{ height: 36, width: "auto" }} />
+            <span className="font-display font-bold text-[22px] tracking-wide">MP BRAND</span>
           </div>
           <div className="flex items-center gap-3" data-testid="footer-metro">
             <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/70">Part of</span>
             <a href={SITE.metroUrl} target="_blank" rel="noopener noreferrer" aria-label="Metro Engineering website (opens in a new tab)" className="bg-white px-2 py-1.5 inline-flex"><img src="/metro-logo.webp" alt="Metro Engineering" style={{ height: 30, width: "auto" }} /></a>
           </div>
-          <p className="text-[13px] text-white/70 text-center">© {new Date().getFullYear()} MP Industries®. All rights reserved. Registered Trademark ® · Since {SITE.founded}</p>
+          <p className="text-[13px] text-white/70 text-center">© {new Date().getFullYear()} MP Brand®. All rights reserved. Registered Trademark ® · Since {SITE.founded}</p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"

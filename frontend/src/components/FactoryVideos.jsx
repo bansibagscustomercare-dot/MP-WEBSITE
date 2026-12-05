@@ -5,6 +5,8 @@ const CLIPS = [
   { id: 2, caption: "Drum with ring gear" },
   { id: 3, caption: "Painted yokes" },
   { id: 4, caption: "Machine shop" },
+  { id: 5, caption: "Drums in stock" },
+  { id: 6, caption: "Our factory, Ahmedabad" },
 ];
 
 // Muted looping clip: loads only near the viewport, plays only while visible.

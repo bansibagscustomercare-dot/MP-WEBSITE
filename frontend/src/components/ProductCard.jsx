@@ -18,7 +18,7 @@ export const ProductCard = ({ product, onInquire }) => {
         ) : (
           <img
             src="/logo.png"
-            alt="MP Industries logo"
+            alt="MP Brand logo"
             style={{ width: "42%", height: "auto", objectFit: "contain", opacity: 0.12 }}
           />
         )}

@@ -36,7 +36,7 @@ const TOOLTIP_LINE = {
 const DETAILS = {
   india: {
     body:
-      "MP Industries supplies precision concrete mixer machine parts to manufacturers, dealers, OEM suppliers and repair shops across every Indian state. From Gujarat to Tamil Nadu — we deliver.",
+      "MP Brand supplies precision concrete mixer machine parts to manufacturers, dealers, OEM suppliers and repair shops across every Indian state. From Gujarat to Tamil Nadu — we deliver.",
     stat: "All India · Direct Manufacturer",
   },
   africa: {
@@ -46,14 +46,14 @@ const DETAILS = {
   },
   middleeast: {
     body:
-      "Trusted by procurement teams and contractors across Saudi Arabia, UAE, Qatar, Kuwait and beyond. MP Industries is a reliable export partner for the Gulf construction industry.",
+      "Trusted by procurement teams and contractors across Saudi Arabia, UAE, Qatar, Kuwait and beyond. MP Brand is a reliable export partner for the Gulf construction industry.",
     stat: "Gulf & Levant Region",
   },
 };
 
 const inquiryURL = (region) =>
   `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
-    `Hi MP Industries! I am interested in supply/export to ${REGION_LABELS[region]}. Please share more details.`
+    `Hi MP Brand! I am interested in supply/export to ${REGION_LABELS[region]}. Please share more details.`
   )}`;
 
 const WIDTH = 980;
@@ -149,7 +149,7 @@ export const WorldMap = () => {
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="w-full h-auto block"
           role="img"
-          aria-label="World map highlighting MP Industries supply regions: India, Africa, Middle East"
+          aria-label="World map highlighting MP Brand supply regions: India, Africa, Middle East"
         >
           <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="#D6E8F0" />
 

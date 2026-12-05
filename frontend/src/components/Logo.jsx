@@ -6,7 +6,7 @@ export const Logo = ({ height = 44, withText = true }) => {
     <div className="flex items-center gap-3" data-testid="mp-logo">
       <img
         src="/logo.png"
-        alt="MP Industries logo"
+        alt="MP Brand logo"
         style={{ height, width: "auto", objectFit: "contain", display: "block" }}
       />
       {withText && (

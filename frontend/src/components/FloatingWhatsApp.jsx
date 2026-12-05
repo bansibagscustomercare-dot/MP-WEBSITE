@@ -11,7 +11,7 @@ export const FloatingWhatsApp = () => {
       href={whatsappChatURL()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with MP Industries on WhatsApp"
+      aria-label="Chat with MP Brand on WhatsApp"
       data-testid="floating-whatsapp-btn"
       className={`group fixed bottom-5 right-5 z-50 items-center justify-center w-14 h-14 rounded-full ${onProductPage ? "hidden md:inline-flex" : "inline-flex"}`}
       style={{ backgroundColor: "#25D366" }}

@@ -8,6 +8,7 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/products", label: "Products" },
   { to: "/export", label: "Export" },
+  { to: "/blog", label: "Guides" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
@@ -35,7 +36,7 @@ export const Navbar = () => {
       {/* Logo row */}
       <div className="container-mp flex items-center justify-between py-3 md:pt-4 md:pb-3">
         <div className="flex items-center gap-3">
-          <Link to="/" aria-label="MP Industries — Home" data-testid="navbar-logo-link">
+          <Link to="/" aria-label="MP Brand — Home" data-testid="navbar-logo-link">
             <Logo />
           </Link>
           <MetroBadge />
