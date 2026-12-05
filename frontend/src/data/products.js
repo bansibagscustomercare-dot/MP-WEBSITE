@@ -1,4 +1,4 @@
-// MP Industries — product catalog (79 products, 64 with photos)
+// MP Brand — product catalog (79 products, 64 with photos)
 // Categories: drums, gears, shafts, clutch, bearings, pedestals, pulleys, rollers, brakes, chain-wheels, brackets, moulds, misc
 
 export const categories = [
@@ -34,10 +34,10 @@ const rawProducts = [
 
   // ── gears ──────────────────────────────
   { id: 9, name: "12T Bevel Gear", category: "gears", detail: "12-tooth bevel gear for mixer drives.", image: "/images/products/12t-bevel-gear.webp" },
-  { id: 12, name: "1/2 Bag 18 Teeth Gear", category: "gears", detail: "18-tooth half-bag mixer transmission gear." },
+  { id: 12, name: "1/2 Bag 18 Teeth Gear", category: "gears", detail: "18-tooth half-bag mixer transmission gear.", image: "/images/products/15t-1-2-bag-gear.webp" },
   { id: 13, name: "Lime Mixer 16T Gear", category: "gears", detail: "16-tooth gear for lime mixer drive systems.", image: "/images/products/lime-mixer-16t-gear.webp" },
-  { id: 14, name: "14/10 14 Teeth Gear", category: "gears", detail: "14/10 series 14-tooth transmission gear." },
-  { id: 15, name: "18 Teeth Winget Gear", category: "gears", detail: "Winget-compatible 18-tooth drive gear." },
+  { id: 14, name: "14/10 14 Teeth Gear", category: "gears", detail: "14/10 series 14-tooth transmission gear.", image: "/images/products/15t-1-2-bag-gear.webp" },
+  { id: 15, name: "18 Teeth Winget Gear", category: "gears", detail: "Winget-compatible 18-tooth drive gear.", image: "/images/products/15t-1-2-bag-gear.webp" },
   { id: 16, name: "15T 1:2 Bag Gear", category: "gears", detail: "15-tooth gear for half-bag mixer drives.", image: "/images/products/15t-1-2-bag-gear.webp" },
   { id: 17, name: "85 Teeth Miller Ring", category: "gears", detail: "Miller 85-tooth ring gear.", image: "/images/products/85-teeth-miller-ring.webp" },
   { id: 18, name: "85 Teeth Sayaji Ring", category: "gears", detail: "Sayaji-compatible 85-tooth ring gear.", image: "/images/products/85-teeth-sayaji-ring.webp" },
@@ -45,16 +45,13 @@ const rawProducts = [
   { id: 73, name: "60*1 Female Ring", category: "gears", detail: "60*1 female ring gear.", image: "/images/products/60-1-female-ring.webp" },
   { id: 20, name: "70T 1:2 Bag Gear Ring", category: "gears", detail: "70-tooth ring gear for half-bag mixers.", image: "/images/products/70t-1-2-bag-gear-ring.webp" },
   { id: 21, name: "11 Teeth Bush Gear", category: "gears", detail: "11-tooth bush gear, bushed-bore design.", image: "/images/products/11-teeth-bush-gear.webp" },
-  { id: 22, name: "10 Teeth Gear", category: "gears", detail: "10-tooth pinion gear." },
+  { id: 22, name: "10 Teeth Gear", category: "gears", detail: "10-tooth pinion gear.", image: "/images/products/10-teeth-gear.webp" },
   { id: 74, name: "9T Jockey Gear", category: "gears", detail: "9-tooth jockey gear.", image: "/images/products/9t-jockey-gear.webp" },
 
   // ── shafts ──────────────────────────────
   { id: 23, name: "12T Pinion Shaft", category: "shafts", detail: "Integrated 12-tooth pinion shaft.", image: "/images/products/12t-pinion-shaft.webp" },
-  { id: 24, name: "Top Shaft", category: "shafts", detail: "Top-mounted drive shaft for mixer assemblies." },
   { id: 25, name: "Drum Shaft", category: "shafts", detail: "Main drum support shaft.", image: "/images/products/drum-shaft.webp" },
-  { id: 26, name: "10 Teeth Pinion Shaft", category: "shafts", detail: "10-tooth integrated pinion shaft." },
-  { id: 27, name: "Excentry Shaft", category: "shafts", detail: "Eccentric shaft for mixer assemblies." },
-  { id: 28, name: "Fiber Shaft", category: "shafts", detail: "Fiber shaft for mixer assemblies." },
+  { id: 26, name: "10 Teeth Pinion Shaft", category: "shafts", detail: "10-tooth integrated pinion shaft.", image: "/images/products/12t-pinion-shaft.webp" },
 
   // ── clutch ──────────────────────────────
   { id: 29, name: "Clutch Cone", category: "clutch", detail: "Clutch cone with machined mating surface.", image: "/images/products/clutch-cone.webp" },
@@ -70,12 +67,12 @@ const rawProducts = [
   // ── pedestals ──────────────────────────────
   { id: 35, name: "Yoke Pedestal", category: "pedestals", detail: "Pedestal-mounted yoke bearing support.", image: "/images/products/yoke-pedestal.webp" },
   { id: 36, name: "Y Pedestal", category: "pedestals", detail: "Y-pattern cast pedestal for mixer frames.", image: "/images/products/y-pedestal.webp" },
-  { id: 37, name: "Hopper Pedestal", category: "pedestals", detail: "Hopper-side pedestal mount." },
+  { id: 37, name: "Hopper Pedestal", category: "pedestals", detail: "Hopper-side pedestal mount.", image: "/images/products/top-shaft-pedestal-1.webp" },
   { id: 38, name: "Top Shaft Pedestal 1", category: "pedestals", detail: "Top shaft bearing pedestal.", image: "/images/products/top-shaft-pedestal-1.webp" },
   { id: 39, name: "Top Shaft Pedestal 2", category: "pedestals", detail: "Top shaft bearing pedestal, alternate pattern.", image: "/images/products/top-shaft-pedestal-2.webp" },
   { id: 40, name: "Dead Eye Pedestal", category: "pedestals", detail: "Dead-eye pedestal for fixed-axle mounts.", image: "/images/products/dead-eye-pedestal.webp" },
   { id: 41, name: "Mini Dead Eye Bearing Pedestal", category: "pedestals", detail: "Compact dead-eye bearing pedestal." },
-  { id: 42, name: "Bearing Pedestal", category: "pedestals", detail: "General-purpose bearing pedestal casting." },
+  { id: 42, name: "Bearing Pedestal", category: "pedestals", detail: "General-purpose bearing pedestal casting.", image: "/images/products/bearing-pedestal.webp" },
 
   // ── pulleys ──────────────────────────────
   { id: 43, name: "Cable Roller Pulley", category: "pulleys", detail: "Cable guide roller pulley.", image: "/images/products/cable-roller-pulley.webp" },
@@ -95,14 +92,13 @@ const rawProducts = [
   { id: 54, name: "Brake Band Lever", category: "brakes", detail: "Lever arm for brake band actuation.", image: "/images/products/brake-band-lever.webp" },
   { id: 55, name: "Brake Anchor", category: "brakes", detail: "Anchor bracket for brake band assemblies.", image: "/images/products/brake-anchor.webp" },
   { id: 56, name: "Brake Shoe", category: "brakes", detail: "Brake shoe for band brake systems.", image: "/images/products/brake-shoe.webp" },
-  { id: 57, name: "Break Patti", category: "brakes", detail: "Brake patti strip for band brake systems." },
 
   // ── chain-wheels ──────────────────────────────
   { id: 58, name: "66T 3:4 Ring", category: "chain-wheels", detail: "66-tooth 3:4 chain wheel ring.", image: "/images/products/66t-3-4-ring.webp" },
   { id: 59, name: "86 Teeth Chain Wheel", category: "chain-wheels", detail: "86-tooth chain wheel.", image: "/images/products/86-teeth-chain-wheel.webp" },
   { id: 77, name: "86T 3:4", category: "chain-wheels", detail: "86-tooth 3:4 chain wheel.", image: "/images/products/86t-3-4.webp" },
   { id: 60, name: "46*1 T Ring", category: "chain-wheels", detail: "46*1 tooth chain wheel ring.", image: "/images/products/46-1-t-ring.webp" },
-  { id: 61, name: "48 Teeth Chain Wheel", category: "chain-wheels", detail: "48-tooth chain drive sprocket." },
+  { id: 61, name: "48 Teeth Chain Wheel", category: "chain-wheels", detail: "48-tooth chain drive sprocket.", image: "/images/products/46-1-t-ring.webp" },
   { id: 78, name: "11*1 T Combi Sprocket", category: "chain-wheels", detail: "11*1 tooth combi sprocket.", image: "/images/products/11-1-t-combi-sprocket.webp" },
   { id: 79, name: "38*1 Chain Wheel", category: "chain-wheels", detail: "38*1 tooth chain wheel.", image: "/images/products/38-1-chain-wheel.webp" },
 
@@ -114,13 +110,11 @@ const rawProducts = [
   { id: 63, name: "Cube Mould", category: "moulds", detail: "Concrete cube test mould.", image: "/images/products/cube-mould.webp" },
 
   // ── misc ──────────────────────────────
-  { id: 64, name: "Excel with/without Bolts", category: "misc", detail: "Excel assembly, available with or without mounting bolts." },
   { id: 65, name: "Hub with Axle", category: "misc", detail: "Hub with axle for mixer drive components.", image: "/images/products/hub-with-axle.webp" },
   { id: 66, name: "Balance Weight", category: "misc", detail: "Counter-balance weight, cast iron.", image: "/images/products/balance-weight.webp" },
   { id: 67, name: "Handle Lever", category: "misc", detail: "Operator handle lever.", image: "/images/products/handle-lever.webp" },
   { id: 81, name: "Hand Wheel Bush", category: "misc", detail: "Bush for hand wheel assemblies.", image: "/images/products/hand-wheel-bush.webp" },
   { id: 68, name: "Hand Wheel Pipe Ring", category: "misc", detail: "Pipe ring for hand wheel assemblies.", image: "/images/products/hand-wheel-pipe-ring.webp" },
-  { id: 69, name: "1/2 Bag Mixer Boss", category: "misc", detail: "Half-bag mixer boss, drive interface casting." },
   { id: 82, name: "Cam", category: "misc", detail: "Cast cam for mixer mechanisms.", image: "/images/products/cam.webp" },
   { id: 83, name: "Shaker Lever", category: "misc", detail: "Shaker lever casting.", image: "/images/products/shaker-lever.webp" },
 ];
