@@ -204,8 +204,8 @@ body {
   .skip-link { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 100; font-weight: 700; }
   .skip-link:focus { left: 0; }
 
-  .section { padding: 56px 0; }
-  @media (min-width: 768px) { .section { padding: 88px 0; } }
+  .section { padding-top: 56px; padding-bottom: 56px; }
+  @media (min-width: 768px) { .section { padding-top: 88px; padding-bottom: 88px; } }
   .bg-cream { background-color: var(--cream); }
   .bg-white-section { background-color: #ffffff; }
 
