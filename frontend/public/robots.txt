@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mpindustries.in/sitemap.xml
+Sitemap: https://metroconcreteparts.com/sitemap.xml
