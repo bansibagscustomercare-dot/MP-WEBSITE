@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { Menu, X, Search, MessageCircle } from "lucide-react";
-import { Logo } from "./Logo";
+import { Logo, MetroBadge } from "./Logo";
 import { SITE, whatsappChatURL } from "../data/site";
 
 const links = [
   { to: "/", label: "Home" },
   { to: "/products", label: "Products" },
+  { to: "/export", label: "Export" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
@@ -33,9 +34,12 @@ export const Navbar = () => {
 
       {/* Logo row */}
       <div className="container-mp flex items-center justify-between py-3 md:pt-4 md:pb-3">
-        <Link to="/" aria-label="MP Industries — Home" data-testid="navbar-logo-link">
-          <Logo withMetro />
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link to="/" aria-label="MP Industries — Home" data-testid="navbar-logo-link">
+            <Logo />
+          </Link>
+          <MetroBadge />
+        </div>
 
         <div className="hidden md:flex items-center gap-5">
           <Link to="/products" aria-label="Search products" className="text-black hover:text-[#C04028] transition-colors" data-testid="nav-search">

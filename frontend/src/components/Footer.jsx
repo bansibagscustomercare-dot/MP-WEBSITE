@@ -33,6 +33,7 @@ export const Footer = () => {
             <h4 className={colTitle}>Company</h4>
             <ul className="mt-4 space-y-3">
               <li><Link to="/about" className={colLink} data-testid="footer-link-about-us">About us</Link></li>
+              <li><Link to="/export" className={colLink}>Export</Link></li>
               <li><Link to="/about" className={colLink}>Our journey</Link></li>
               <li><Link to="/about" className={colLink}>Leadership</Link></li>
               <li><Link to="/contact" className={colLink} data-testid="footer-link-contact">Contact</Link></li>
@@ -62,7 +63,7 @@ export const Footer = () => {
           </div>
           <div className="flex items-center gap-3" data-testid="footer-metro">
             <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/70">Part of</span>
-            <span className="bg-white px-2 py-1.5 inline-flex"><img src="/metro-logo.webp" alt="Metro Engineering" style={{ height: 30, width: "auto" }} /></span>
+            <a href={SITE.metroUrl} target="_blank" rel="noopener noreferrer" aria-label="Metro Engineering website (opens in a new tab)" className="bg-white px-2 py-1.5 inline-flex"><img src="/metro-logo.webp" alt="Metro Engineering" style={{ height: 30, width: "auto" }} /></a>
           </div>
           <p className="text-[13px] text-white/70 text-center">© {new Date().getFullYear()} MP Industries®. All rights reserved. Registered Trademark ® · Since {SITE.founded}</p>
           <button
