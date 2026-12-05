@@ -13,13 +13,19 @@ const tmp = mkdtempSync(join(tmpdir(), "mp-"));
 writeFileSync(join(tmp, "products.mjs"), readFileSync(join(root, "src/data/products.js"), "utf8"));
 const { products } = await import(pathToFileURL(join(tmp, "products.mjs")).href);
 
+const blogSlugs = [...readFileSync(join(root, "src/data/blogPosts.js"), "utf8").matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
+const catIds = [...readFileSync(join(root, "src/data/categorySeo.js"), "utf8").matchAll(/^\s{2}"?([a-z-]+)"?:\s*\{$/gm)].map((m) => m[1]);
+
 const today = new Date().toISOString().slice(0, 10);
 const pages = [
   ["/", "monthly", "1.0"],
   ["/products", "monthly", "0.9"],
   ["/export", "monthly", "0.8"],
+  ["/blog", "weekly", "0.8"],
   ["/about", "yearly", "0.7"],
   ["/contact", "yearly", "0.7"],
+  ...catIds.map((c) => [`/products?category=${c}`, "monthly", "0.8"]),
+  ...blogSlugs.map((b) => [`/blog/${b}`, "monthly", "0.7"]),
   ...products.map((p) => [`/products/${p.slug}`, "monthly", "0.8"]),
 ];
 
