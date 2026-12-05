@@ -29,7 +29,7 @@ const ProductDetail = () => {
   const tel = `tel:${SITE.phonePrimary.replace(/\s+/g, "")}`;
   const sku = `MP-${String(product.id).padStart(3, "0")}`;
 
-  const faqs = [
+  const faqs = product.faqs || [
     { q: `What is ${product.name}?`, a: `${product.detail} It is made by ${SITE.name} in Ahmedabad for concrete mixer machines.` },
     { q: `What material is the ${product.name} made of?`, a: "Cast iron as standard. We can also make it in mild steel (MS) or another material as you require." },
     { q: `Can you make ${product.name} from a sample or drawing?`, a: "Yes. Send a sample, drawing or clear photos with the key dimensions and tooth count, and we will make the part to match." },
@@ -42,15 +42,15 @@ const ProductDetail = () => {
       "@context": "https://schema.org",
       "@type": "Product",
       name: product.name,
-      description: `${product.detail} Manufactured by ${SITE.name}, Ahmedabad, India.`,
+      description: `${product.detail}${product.note ? " " + product.note : ""} Manufactured by ${SITE.name}, Ahmedabad, India.`,
       sku,
       mpn: sku,
-      category: `Concrete mixer machine parts > ${cat}`,
+      category: product.category === "machines" ? "Concrete mixer machines" : `Concrete mixer machine parts > ${cat}`,
       image: [image],
       url,
       brand: { "@type": "Brand", name: SITE.name },
       manufacturer: orgRef,
-      material: "Cast iron (mild steel or other material on request)",
+      ...(product.category === "machines" ? {} : { material: "Cast iron (mild steel or other material on request)" }),
       // No price is published, so no "offers" block (prices are on request).
     },
     faqJsonLd(faqs),
@@ -70,7 +70,7 @@ const ProductDetail = () => {
     <>
       <SEO
         title={`${product.name} | Concrete Mixer Part | ${SITE.name}`}
-        description={`${product.name}: ${product.detail} Made in cast iron by ${SITE.name}, Ahmedabad, to your sample or drawing. Supplied across India, exported to Africa and the Middle East.`}
+        description={product.seoDesc || `${product.name}: ${product.detail} Made in cast iron by ${SITE.name}, Ahmedabad, to your sample or drawing. Supplied across India, exported to Africa and the Middle East.`}
         keywords={`${product.name}, ${product.name} manufacturer, ${cat.toLowerCase()} concrete mixer, concrete mixer spare parts India, concrete mixer parts exporter, ${SITE.name}`}
         path={path}
         ogImage={image}
@@ -105,6 +105,9 @@ const ProductDetail = () => {
                 {product.name}
               </h1>
               <p className="mt-4 text-[16px] leading-relaxed text-[#3A3F45]">{product.detail}</p>
+              {product.note && (
+                <p className="mt-3 text-[16px] leading-relaxed text-black font-bold border-l-4 border-[#C04028] pl-4" data-testid="product-export-note">{product.note}</p>
+              )}
 
               <dl className="mt-6 border-t border-hairline text-[15px]">
                 {[
@@ -152,8 +155,9 @@ const ProductDetail = () => {
       <section className="pb-10 md:pb-14" data-testid="product-faq">
         <div className="container-mp">
           <p className="max-w-3xl text-[16px] leading-relaxed text-[#3A3F45]">
-            {product.name} is made in cast iron as standard, or in mild steel or another material to your requirement.
-            Send a sample or drawing for a quote. Supplied across India and exported to Africa and the Middle East.
+            {product.category === "machines"
+              ? `${product.name} is available in manual and engine operated models. Message us for a quote. Supplied across India and exported to Africa and the Middle East.`
+              : `${product.name} is made in cast iron as standard, or in mild steel or another material to your requirement. Send a sample or drawing for a quote. Supplied across India and exported to Africa and the Middle East.`}
           </p>
           <h2 className="h2-section mt-8 mb-4">{product.name}: common questions</h2>
           <Faq faqs={faqs} id="product-faq-list" />

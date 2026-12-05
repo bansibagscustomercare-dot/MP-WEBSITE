@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, MessageCircle, Mail, ExternalLink } from "lucide-react";
+import { MessageCircle, Mail, ExternalLink } from "lucide-react";
 import SEO from "../components/SEO";
 import PageHeader from "../components/PageHeader";
 import WorldMap from "../components/WorldMap";
@@ -10,13 +9,12 @@ import FactoryGallery from "../components/FactoryGallery";
 import Faq from "../components/Faq";
 import { faqJsonLd, exportFaqs } from "../data/faqs";
 import { SITE, whatsappChatURL } from "../data/site";
-import { categories, products } from "../data/products";
 
 const steps = [
   ["01", "Send your enquiry", "Send the part name, tooth count or a sample photo or drawing on WhatsApp or email."],
-  ["02", "Get a quote", "We confirm the part, material and quantity and send a quote."],
+  ["02", "Get a quote", "We confirm the machine or part, material and quantity and send a quote."],
   ["03", "We manufacture", "Parts are made at our Ahmedabad unit to your sample or drawing."],
-  ["04", "Pack and dispatch", "We pack, load and dispatch by container. The videos above show real loadings."],
+  ["04", "Pack and dispatch", "We pack, load and dispatch by container. Complete machines are dismantled and sent with all the parts required. The videos above show real loadings."],
 ];
 
 const inputCls =
@@ -38,18 +36,13 @@ const Export = () => {
 
   const mailHref = `mailto:${SITE.email}?subject=${encodeURIComponent("Export enquiry")}&body=${encodeURIComponent(body())}`;
 
-  const cats = categories
-    .filter((c) => c.id !== "all")
-    .map((c) => ({ ...c, count: products.filter((p) => p.category === c.id).length }))
-    .filter((c) => c.count > 0);
-
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
       name: "Export concrete mixer parts from India | MP Brand",
       url: `${SITE.domain}/export`,
-      about: "Export of cast iron concrete mixer spare parts from Ahmedabad, India to Africa and the Middle East",
+      about: "Export of concrete mixer machines and cast iron concrete mixer spare parts from Ahmedabad, India to Africa and the Middle East",
     },
     faqJsonLd(exportFaqs),
     ...[1, 2, 3, 4].map((n, i) => ({
@@ -66,9 +59,9 @@ const Export = () => {
   return (
     <>
       <SEO
-        title="Concrete Mixer Parts Exporter from India | Africa and Middle East | MP Brand"
-        description="MP Brand exports cast iron concrete mixer parts from Ahmedabad to Africa and the Middle East. Drums, ring gears, shafts, yokes and more. Send a sample or drawing for a quote."
-        keywords="concrete mixer parts exporter India, concrete mixer spare parts supplier Africa, concrete mixer parts Middle East, cast iron mixer parts exporter, Indian mixer spare parts exporter, Miller Sayaji ring gear export, mixer drum exporter"
+        title="Concrete Mixer Machine and Parts Exporter from India | Africa and Middle East | MP Brand"
+        description="MP Brand exports concrete mixer machines and cast iron mixer parts from Ahmedabad to Africa and the Middle East. Machines are dismantled and shipped with all parts required. Send a sample or drawing for a quote."
+        keywords="concrete mixer machine exporter India, concrete mixer machine export Africa, dismantled concrete mixer export, concrete mixer parts exporter India, concrete mixer spare parts supplier Africa, concrete mixer parts Middle East, cast iron mixer parts exporter, Indian mixer spare parts exporter, Miller Sayaji ring gear export, mixer drum exporter"
         path="/export"
         jsonLd={jsonLd}
       />
@@ -77,7 +70,7 @@ const Export = () => {
         image="/images/header-export.webp"
         eyebrow="Export"
         title="From Ahmedabad to Africa and the Middle East."
-        subtext="Cast iron concrete mixer parts, supplied to buyers outside India."
+        subtext="Concrete mixer machines and cast iron parts, supplied to buyers outside India."
         testId="export-header"
       />
 
@@ -87,34 +80,12 @@ const Export = () => {
           <h2 className="h2-section">Where we supply</h2>
           <p className="lead mt-4 max-w-3xl">
             MP Brand is an Indian exporter of concrete mixer spare parts, shipping from Ahmedabad to buyers in Africa and the Middle East.
-            We make 72 cast iron and steel parts, including drums, ring gears, shafts and yokes, and we are GST and IEC registered.
+            We make 72 cast iron and steel parts, including drums, ring gears, shafts and yokes, and we also sell the complete concrete mixer machine, manual and engine operated.
+            For export we can dismantle the machine and send it with all the parts required. We are GST and IEC registered.
             Send us a sample, drawing or photo with the part name and we will quote.
           </p>
           <div className="mt-8">
             <WorldMap />
-          </div>
-        </div>
-      </section>
-
-      {/* What we export */}
-      <section className="pb-12 md:pb-20" data-testid="export-range">
-        <div className="container-mp">
-          <h2 className="h2-section">What we export</h2>
-          <p className="lead mt-4 max-w-3xl">{SITE.productCount} cast iron parts for concrete mixer machines. Pick a category to see the parts.</p>
-          <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 border-t border-l border-hairline">
-            {cats.map((c) => (
-              <Link
-                key={c.id}
-                to={`/products?category=${c.id}`}
-                className="group p-4 md:p-6 border-r border-b border-hairline bg-white hover:bg-black hover:text-white transition-colors flex items-center justify-between gap-3"
-              >
-                <span>
-                  <span className="block font-display font-bold text-[22px] md:text-[26px] leading-none">{c.label}</span>
-                  <span className="block mt-2 text-[12px] font-bold uppercase tracking-[0.06em] opacity-70">{c.count} parts</span>
-                </span>
-                <ArrowRight size={18} strokeWidth={2.5} className="shrink-0" />
-              </Link>
-            ))}
           </div>
         </div>
       </section>

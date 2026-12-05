@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, Phone, MessageCircle, Disc, Cog, Ruler, Settings, CircleDot, Box, Circle, Cylinder,
-  OctagonX, Link2, Wrench, Hammer, Layers, Grid2x2,
+  OctagonX, Link2, Wrench, Hammer, Layers, Grid2x2, Factory,
 } from "lucide-react";
 import SEO from "../components/SEO";
 import Faq from "../components/Faq";
@@ -15,7 +15,7 @@ import { SITE, whatsappChatURL } from "../data/site";
 import { categories, getProductBySlug, categoryLabel } from "../data/products";
 
 const categoryIcons = {
-  drums: Disc, gears: Cog, shafts: Ruler, clutch: Settings, bearings: CircleDot,
+  machines: Factory, drums: Disc, gears: Cog, shafts: Ruler, clutch: Settings, bearings: CircleDot,
   pedestals: Box, pulleys: Circle, rollers: Cylinder, brakes: OctagonX,
   "chain-wheels": Link2, brackets: Wrench, moulds: Hammer, misc: Layers,
 };
@@ -69,7 +69,7 @@ const Home = () => {
         telephone: SITE.phonePrimary,
         email: SITE.email,
         areaServed: ["India", "Africa", "Middle East"],
-        description: "Manufacturer and exporter of cast iron concrete mixer spare parts in Ahmedabad, India.",
+        description: "Manufacturer and exporter of concrete mixer machines and cast iron mixer spare parts in Ahmedabad, India.",
         address: {
           "@type": "PostalAddress",
           streetAddress: "9D, E Subhash Industrial Estate, Near Sindhwai Mata Mandir, CTM Ramol Road",
@@ -87,9 +87,9 @@ const Home = () => {
   return (
     <>
       <SEO
-        title="Concrete Mixer Spare Parts Manufacturer in India | MP Brand, Ahmedabad"
-        description="MP Brand makes cast iron concrete mixer parts in Ahmedabad: drums, ring gears, shafts, yokes, pedestals and pulleys. 35+ years. Supplied across India, exported to Africa and the Middle East."
-        keywords="concrete mixer spare parts manufacturer, concrete mixer parts India, cement mixer machine parts, concrete mixer parts exporter India, Miller ring gear 85 teeth, Sayaji ring gear, mixer drum, mixer yoke, bearing pedestal, concrete mixer parts Ahmedabad, mixer spare parts Africa, concrete mixer parts Middle East"
+        title="Concrete Mixer Machine and Spare Parts Manufacturer in India | MP Brand, Ahmedabad"
+        description="MP Brand makes manual and engine operated concrete mixer machines and cast iron mixer parts in Ahmedabad. Drums, ring gears, shafts, yokes and more. 35+ years. Supplied across India, exported to Africa and the Middle East."
+        keywords="concrete mixer machine manufacturer India, concrete mixer machine exporter, cement concrete mixer machine, concrete mixer spare parts manufacturer, concrete mixer parts India, cement mixer machine parts, concrete mixer parts exporter India, Miller ring gear 85 teeth, Sayaji ring gear, mixer drum, mixer yoke, bearing pedestal, concrete mixer parts Ahmedabad, mixer spare parts Africa, concrete mixer parts Middle East"
         path="/"
         jsonLd={jsonLd}
       />
@@ -98,7 +98,7 @@ const Home = () => {
       <section className="md:hidden px-4 pt-5 pb-6 bg-white" data-testid="home-mobile-intro">
         <div className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand">Ahmedabad, India · Since {SITE.founded}</div>
         <h1 className="mt-2 font-display font-extrabold text-[38px] leading-[1.02] text-black" data-testid="home-h1-mobile">
-          Cast iron parts for concrete mixer machines
+          Concrete mixer machines and cast iron parts
         </h1>
         <p className="mt-3 text-[16px] leading-snug text-[#3A3F45]">
           Drums, yokes, gears, shafts and more. Supplied across India, exported to Africa and the Middle East.
@@ -147,9 +147,9 @@ const Home = () => {
       <section className="section max-md:hidden" data-testid="home-intro">
         <div className="container-mp">
           <ScrollReveal>
-            <h1 className="h1-hero max-w-3xl" data-testid="home-h1">Cast iron parts for concrete mixer machines</h1>
+            <h1 className="h1-hero max-w-3xl" data-testid="home-h1">Concrete mixer machines and cast iron parts</h1>
             <p className="lead mt-6 max-w-3xl">
-              MP Brand is an Ahmedabad-based manufacturer of concrete mixer spare parts, a brand of Metro Engineering.
+              MP Brand is an Ahmedabad-based manufacturer of concrete mixer machines and spare parts, a brand of Metro Engineering.
               Supplied to mixer makers, dealers and contractors across India, and exported to Africa and the Middle East. {SITE.tagline}.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -244,16 +244,16 @@ const Home = () => {
       {/* Answer + FAQ (visible on all devices; also sent as FAQPage schema) */}
       <section className="pb-12 md:pb-20" data-testid="home-faq">
         <div className="container-mp">
-          <h2 className="h2-section">Concrete mixer parts from MP Brand</h2>
+          <h2 className="h2-section">Concrete mixer machines and parts from MP Brand</h2>
           <p className="lead mt-4 max-w-3xl">
-            MP Brand is an Ahmedabad-based manufacturer of concrete mixer spare parts. We make 72 cast iron and steel parts,
-            including mixer drums, Miller and Sayaji ring gears, bevel and drum shafts, yokes, bearing pedestals and pulleys.
+            MP Brand is an Ahmedabad-based manufacturer of concrete mixer machines and spare parts. We sell the complete mixer machine, manual and engine operated,
+            and make 72 cast iron and steel parts, including mixer drums, Miller and Sayaji ring gears, bevel and drum shafts, yokes, bearing pedestals and pulleys.
             Founded in 1990 and part of Metro Engineering, we supply mixer makers, dealers and contractors across India and
-            export to Africa and the Middle East. GST and IEC registered.
+            export to Africa and the Middle East. For export we can dismantle the machine and send it with all the parts required. GST and IEC registered.
           </p>
           <ul className="mt-6 grid gap-3 md:grid-cols-2 max-w-4xl text-[16px] text-[#3A3F45]">
             <li><strong className="text-black">35+ years of manufacturing.</strong> Founded 1990, relaunched 2017.</li>
-            <li><strong className="text-black">Wide range.</strong> 72 mixer parts from one supplier.</li>
+            <li><strong className="text-black">Wide range.</strong> Manual and engine operated mixer machines, plus 72 mixer parts, from one supplier.</li>
             <li><strong className="text-black">Made to your requirement.</strong> Cast iron as standard, mild steel or other material on request.</li>
             <li><strong className="text-black">Domestic and export.</strong> Pan-India supply, container exports to Africa and the Middle East.</li>
           </ul>
