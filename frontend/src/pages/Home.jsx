@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Phone, MessageCircle, Disc, Cog, Ruler, Settings, CircleDot, Box, Circle, Cylinder,
+  ArrowRight, Disc, Cog, Ruler, Settings, CircleDot, Box, Circle, Cylinder,
   OctagonX, Link2, Wrench, Hammer, Layers, Grid2x2, Factory,
 } from "lucide-react";
 import SEO from "../components/SEO";
@@ -94,24 +94,8 @@ const Home = () => {
         jsonLd={jsonLd}
       />
 
-      {/* Mobile intro: say what we do in the first seconds */}
-      <section className="md:hidden px-4 pt-5 pb-6 bg-white" data-testid="home-mobile-intro">
-        <div className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand">Ahmedabad, India · Since {SITE.founded}</div>
-        <h1 className="mt-2 font-display font-extrabold text-[38px] leading-[1.02] text-black" data-testid="home-h1-mobile">
-          Concrete mixer machines and cast iron parts
-        </h1>
-        <p className="mt-3 text-[16px] leading-snug text-[#3A3F45]">
-          Drums, yokes, gears, shafts and more. Supplied across India, exported to Africa and the Middle East.
-        </p>
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          <a href={whatsappChatURL()} target="_blank" rel="noopener noreferrer" className="btn-primary !justify-center !px-3" data-testid="mobile-intro-whatsapp">
-            <MessageCircle size={18} strokeWidth={2.5} /> WhatsApp
-          </a>
-          <a href={`tel:${SITE.phonePrimary.replace(/\s/g, "")}`} className="btn-secondary !justify-center !px-3" data-testid="mobile-intro-call">
-            <Phone size={18} strokeWidth={2.5} /> Call us
-          </a>
-        </div>
-      </section>
+      {/* Mobile: heading kept for search engines and screen readers, hidden visually */}
+      <h1 className="sr-only md:hidden" data-testid="home-h1-mobile">Concrete mixer machines and cast iron parts</h1>
 
       <HeroAccordion />
 

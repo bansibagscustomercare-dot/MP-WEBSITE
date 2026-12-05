@@ -151,8 +151,8 @@ const About = () => {
         </div>
       </section>
 
-      {/* ── Factory floor: whole photo, then text band ─────────────── */}
-      <section data-testid="about-workshop-strip">
+      {/* ── Factory floor: whole photo with the text overlaid on it ─── */}
+      <section className="relative bg-black" data-testid="about-workshop-strip">
         <img
           src="/images/about-factory.webp"
           alt="Inside the MP Brand factory in Ahmedabad: casting and finishing floor"
@@ -161,21 +161,24 @@ const About = () => {
           loading="lazy"
           className="block w-full h-auto"
         />
-        <div className="bg-black">
-          <div className="container-mp py-10 md:py-12">
-            <div style={{ fontFamily: "Barlow, sans-serif", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(255,255,255,0.7)" }}>
-              AHMEDABAD, INDIA · EST. 1990
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent max-md:bg-gradient-to-t max-md:from-black/85 max-md:via-black/20 max-md:to-transparent" aria-hidden="true" />
+        <div className="absolute inset-0 flex items-end md:items-center">
+          <div className="container-mp w-full pb-2 md:pb-0">
+            <div className="md:max-w-[46%]">
+              <div className="hidden md:block" style={{ fontFamily: "Barlow, sans-serif", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(255,255,255,0.75)" }}>
+                AHMEDABAD, INDIA · EST. 1990
+              </div>
+              <h2 className="md:mt-3" style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontWeight: 700, color: "#fff", fontSize: "clamp(17px, 3.2vw, 38px)", lineHeight: 1.12 }}>
+                Three decades of precision.<br />
+                One name you can trust.
+              </h2>
+              <div className="hidden md:block" style={{ width: 48, height: 2, backgroundColor: "#C04028", margin: "18px 0" }} aria-hidden="true" />
+              <p className="hidden md:block" style={{ fontFamily: "Barlow, sans-serif", fontSize: 15, color: "rgba(255,255,255,0.82)", maxWidth: 440, lineHeight: 1.65 }}>
+                From a single workshop in Ahmedabad to a pan-India supply network and
+                international export — MP Brand has been building the parts that
+                keep India's construction moving.
+              </p>
             </div>
-            <h2 className="mt-3" style={{ fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif", fontWeight: 700, color: "#fff", fontSize: "clamp(24px, 3.2vw, 36px)", lineHeight: 1.15 }}>
-              Three decades of precision.<br />
-              One name you can trust.
-            </h2>
-            <div style={{ width: 48, height: 2, backgroundColor: "#C04028", margin: "20px 0" }} aria-hidden="true" />
-            <p style={{ fontFamily: "Barlow, sans-serif", fontSize: 15, color: "rgba(255,255,255,0.75)", maxWidth: 520, lineHeight: 1.65 }}>
-              From a single workshop in Ahmedabad to a pan-India supply network and
-              international export — MP Brand has been building the parts that
-              keep India's construction moving.
-            </p>
           </div>
         </div>
       </section>
