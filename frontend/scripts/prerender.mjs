@@ -28,7 +28,6 @@ try {
   const load = (f) => import(pathToFileURL(join(tmp, `${f}.mjs`)).href);
   const { SITE } = await load("site");
   const { products, categories, categoryLabel } = await load("products");
-  const parts = products.filter((p) => p.category !== "machines").length;
   const { homeFaqs, exportFaqs, faqJsonLd } = await load("faqs");
   const { categorySeo } = await load("categorySeo");
   const { blogPosts } = await load("blogPosts");
@@ -45,7 +44,7 @@ try {
     foundingDate: String(SITE.founded),
     parentOrganization: { "@type": "Organization", name: "Metro Engineering", url: SITE.metroUrl },
     address: { "@type": "PostalAddress", streetAddress: SITE.addressFull, addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: "IN" },
-    telephone: SITE.phonePrimary,
+    telephone: [SITE.phonePrimary, SITE.phoneSecondary],
     email: SITE.email,
   };
 
@@ -54,39 +53,46 @@ try {
     path: "/",
     title: "Concrete Mixer Machine and Spare Parts Manufacturer in India | MP Brand, Ahmedabad",
     desc: "MP Brand makes manual and engine operated concrete mixer machines and cast iron mixer parts in Ahmedabad. Drums, ring gears, shafts, yokes and more. 35+ years. Supplied across India, exported to Africa and the Middle East.",
-    body: `<h1>Concrete mixer machines and cast iron parts</h1><p>MP Brand is an Ahmedabad-based manufacturer of concrete mixer machines and spare parts, a brand of Metro Engineering. We sell the complete mixer machine, manual and engine operated, and make ${parts} cast iron and steel parts, including mixer drums, Miller and Sayaji ring gears, bevel and drum shafts, yokes, bearing pedestals and pulleys. Founded in ${SITE.founded}, we supply mixer makers, dealers and contractors across India and export to Africa and the Middle East. GST and IEC registered.</p><h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
+    body: `<h1>Concrete mixer machines and cast iron parts</h1><p>MP Brand is an Ahmedabad-based manufacturer of concrete mixer machines and spare parts, a brand of Metro Engineering. We sell the complete mixer machine, manual and engine operated, and make 65+ cast iron and steel parts, plus complete machines, including mixer drums, Miller and Sayaji ring gears, bevel and drum shafts, yokes, bearing pedestals and pulleys. Founded in ${SITE.founded}, we supply mixer makers, dealers and contractors across India and export to Africa and the Middle East. GST and IEC registered.</p><h2>Frequently asked questions</h2>${faqHtml(homeFaqs)}`,
     ld: [org, faqJsonLd(homeFaqs)],
   });
   pages.push({
     path: "/export",
     title: "Concrete Mixer Machine and Parts Exporter from India | Africa and Middle East | MP Brand",
     desc: "MP Brand exports concrete mixer machines and cast iron mixer parts from Ahmedabad to Africa and the Middle East. Machines are dismantled and shipped with all parts required. Send a sample or drawing for a quote.",
-    body: `<h1>From Ahmedabad to Africa and the Middle East.</h1><p>MP Brand is an Indian exporter of concrete mixer spare parts, shipping from Ahmedabad to buyers in Africa and the Middle East. We make ${parts} cast iron and steel parts, including drums, ring gears, shafts and yokes, and we also sell the complete concrete mixer machine, manual and engine operated, which for export we dismantle and send with all the parts required. We are GST and IEC registered. Send us a sample, drawing or photo with the part name and we will quote.</p><h2>Export FAQ</h2>${faqHtml(exportFaqs)}`,
+    body: `<h1>From Ahmedabad to Africa and the Middle East.</h1><p>MP Brand is an Indian exporter of concrete mixer spare parts, shipping from Ahmedabad to buyers in Africa and the Middle East. We make 65+ cast iron and steel parts, including drums, ring gears, shafts and yokes, and we also sell the complete concrete mixer machine, manual and engine operated, which for export we dismantle and send with all the parts required. We are GST and IEC registered. Send us a sample, drawing or photo with the part name and we will quote.</p><h2>Export FAQ</h2>${faqHtml(exportFaqs)}`,
     ld: [org, faqJsonLd(exportFaqs)],
   });
   pages.push({
     path: "/products",
-    title: `Concrete Mixer Spare Parts Catalogue, ${parts} Parts | MP Brand`,
-    desc: `Browse ${parts} concrete mixer spare parts from MP Brand: drums, ring gears, shafts, bearings, pedestals, pulleys, clutch and brake parts. Supplied across India, exported to Africa and the Middle East.`,
-    body: `<h1>Our products</h1><p>${parts} concrete mixer spare parts made in cast iron as standard, or in mild steel or other material to your requirement.</p>` +
+    title: `Concrete Mixer Spare Parts Catalogue, 65+ Parts | MP Brand`,
+    desc: `Browse 65+ concrete mixer spare parts from MP Brand: drums, ring gears, shafts, bearings, pedestals, pulleys, clutch and brake parts. Supplied across India, exported to Africa and the Middle East.`,
+    body: `<h1>Our products</h1><p>65+ concrete mixer spare parts made in cast iron as standard, or in mild steel or other material to your requirement.</p>` +
       categories.filter((c) => c.id !== "all").map((c) => `<h2>${esc(c.label)}</h2><p>${esc(categorySeo[c.id]?.answer || "")}</p><ul>${products.filter((p) => p.category === c.id).map((p) => `<li><a href="/products/${p.slug}">${esc(p.name)}</a></li>`).join("")}</ul>`).join(""),
     ld: [org],
   });
   for (const p of products) {
     const cat = categoryLabel(p.category);
-    const faqs = p.faqs || [
+    const isM = p.category === "machines";
+    const machineFaqs = [
+      { q: `What is ${p.name}?`, a: `${p.detail} It is made by ${SITE.name} in Ahmedabad.` },
+      { q: `How do I get a quote for ${p.name}?`, a: `Message ${SITE.phonePrimary} on WhatsApp or email ${SITE.email}. Send your city or country and the quantity you need.` },
+      { q: `Do you supply ${p.name} in India and for export?`, a: "Yes. We supply across India and export to Africa and the Middle East." },
+    ];
+    const specHtml = p.specs ? `<ul>${p.specs.map((x) => `<li>${esc(x.label)}: ${esc(x.value)}</li>`).join("")}</ul>` : "";
+    const faqs = p.faqs || (isM ? machineFaqs : [
       { q: `What is ${p.name}?`, a: `${p.detail} It is made by ${SITE.name} in Ahmedabad for concrete mixer machines.` },
       { q: `What material is the ${p.name} made of?`, a: "Cast iron as standard. We can also make it in mild steel (MS) or another material as you require." },
       { q: `Can you make ${p.name} from a sample or drawing?`, a: "Yes. Send a sample, drawing or clear photos with the key dimensions and tooth count, and we will make the part to match." },
       { q: `Do you supply ${p.name} in India and for export?`, a: `Yes. We supply across India and export to Africa and the Middle East. Message ${SITE.phonePrimary} on WhatsApp or email ${SITE.email} for a quote.` },
-    ];
+    ]);
     pages.push({
       path: `/products/${p.slug}`,
-      title: `${p.name} | Concrete Mixer Part | ${SITE.name}`,
-      desc: p.seoDesc || `${p.name}: ${p.detail} Made in cast iron by ${SITE.name}, Ahmedabad, to your sample or drawing. Supplied across India, exported to Africa and the Middle East.`,
-      body: `<h1>${esc(p.name)}</h1><p>${esc(cat)}. ${esc(p.detail)} ${esc(p.note || "")} ${p.category === "machines" ? "" : "Made in cast iron as standard, or in mild steel or another material to your requirement."} Supplied across India and exported to Africa and the Middle East.</p><h2>${esc(p.name)}: common questions</h2>${faqHtml(faqs)}`,
+      title: isM ? `${p.name} | ${SITE.name}, Ahmedabad` : `${p.name} | Concrete Mixer Part | ${SITE.name}`,
+      desc: p.seoDesc || (isM ? `${p.name} by ${SITE.name}, Ahmedabad. ${p.detail} Get a quote on WhatsApp. Supplied across India, exported to Africa and the Middle East.` : `${p.name}: ${p.detail} Made in cast iron by ${SITE.name}, Ahmedabad, to your sample or drawing. Supplied across India, exported to Africa and the Middle East.`),
+      body: `<h1>${esc(p.name)}</h1><p>${esc(cat)}. ${esc(p.detail)} ${esc(p.note || "")} ${p.category === "machines" ? "" : "Made in cast iron as standard, or in mild steel or another material to your requirement."} Supplied across India and exported to Africa and the Middle East.</p>${specHtml}<h2>${esc(p.name)}: common questions</h2>${faqHtml(faqs)}`,
       ld: [
-        { "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.detail, brand: { "@type": "Brand", name: SITE.name }, manufacturer: { "@type": "Organization", name: SITE.name, url: SITE.domain }, category: p.category === "machines" ? "Concrete mixer machines" : `Concrete mixer machine parts > ${cat}`, url: `${SITE.domain}/products/${p.slug}` },
+        { "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.detail, brand: { "@type": "Brand", name: SITE.name }, manufacturer: { "@type": "Organization", name: SITE.name, url: SITE.domain }, category: isM ? "Complete machines" : `Concrete mixer machine parts > ${cat}`, ...(p.specs ? { additionalProperty: p.specs.map((x) => ({ "@type": "PropertyValue", name: x.label, value: x.value })) } : {}), image: p.image ? `${SITE.domain}${p.image}` : undefined, url: `${SITE.domain}/products/${p.slug}` },
         faqJsonLd(faqs),
       ],
     });
