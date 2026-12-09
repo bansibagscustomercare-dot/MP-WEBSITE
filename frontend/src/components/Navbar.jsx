@@ -29,6 +29,7 @@ export const Navbar = () => {
       <div className="hidden md:block">
         <div className="container-mp flex justify-end items-center gap-6 pt-3 text-[13px] font-semibold tracking-[0.03em] text-[#3A3F45]">
           <a href={`tel:${SITE.phonePrimary.replace(/\s/g, "")}`} className="hover:text-black transition-colors">{SITE.phonePrimary}</a>
+          <a href={`tel:${SITE.phoneSecondary.replace(/\s/g, "")}`} className="hover:text-black transition-colors">{SITE.phoneSecondary}</a>
           <a href={`mailto:${SITE.email}`} className="hover:text-black transition-colors">{SITE.email}</a>
         </div>
       </div>

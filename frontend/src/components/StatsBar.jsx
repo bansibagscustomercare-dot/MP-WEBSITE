@@ -33,7 +33,7 @@ const CountUp = ({ to = 100, duration = 1500, suffix = "", start = false }) => {
 
 const stats = [
   { id: "years", label: "Years of Experience", value: 35, suffix: "+" },
-  { id: "products", label: "Products", value: 69, suffix: "+" },
+  { id: "products", label: "Parts", value: 65, suffix: "+" },
   { id: "india", label: "Pan-India Supply", text: "Pan-India" },
   { id: "export", label: "Global Export", text: "Global" },
 ];
