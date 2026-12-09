@@ -23,7 +23,7 @@ const Blog = () => (
     />
     <PageHeader
       testId="blog-header"
-      image="/images/header-products.webp"
+      image="/images/header-export.webp"
       eyebrow="Guides"
       title="Mixer parts guides."
       subtext="Plain answers for buyers of concrete mixer spare parts in India, Africa and the Middle East."

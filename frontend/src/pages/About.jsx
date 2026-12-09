@@ -9,7 +9,7 @@ import FactoryGallery from "../components/FactoryGallery";
 
 const stats = [
   { value: "35+", label: "Years in Business" },
-  { value: "71", label: "Products" },
+  { value: "65+", label: "Parts" },
   { value: "Pan-India", label: "Supply Network" },
   { value: "3", label: "Continents Served" },
 ];
@@ -38,8 +38,8 @@ const milestones = [
   {
     year: "2022",
     title: "Machinery Upgrade",
-    desc: "Invested in advanced manufacturing equipment. Elevated precision and production capacity across all 71 product lines.",
-    popover: "Invested in advanced CNC and casting equipment. Lifted production capacity and tolerances across the full 71 product catalog.",
+    desc: "Invested in advanced manufacturing equipment. Elevated precision and production capacity across all 65+ product lines.",
+    popover: "Invested in advanced CNC and casting equipment. Lifted production capacity and tolerances across the full 65+ part catalog.",
   },
   {
     year: "2026",
@@ -55,7 +55,7 @@ const About = () => {
     <>
       <SEO
         title="About MP Brand | 35+ Years Manufacturing Mixer Parts in Ahmedabad"
-        description="Established 1990. Acquired & relaunched 2017. MP Brand manufactures 71 precision concrete mixer machine parts in Ahmedabad — trusted by OEMs and dealers across India, Africa and the Middle East."
+        description="Established 1990. Acquired & relaunched 2017. MP Brand manufactures 65+ precision concrete mixer machine parts, plus complete machines, in Ahmedabad — trusted by OEMs and dealers across India, Africa and the Middle East."
         keywords="MP Brand Ahmedabad, mixer parts manufacturer history, concrete mixer parts company, registered mixer parts brand"
         path="/about"
       />
@@ -385,7 +385,7 @@ const About = () => {
         <div className="container-mp section">
           <ScrollReveal>
             <div className="eyebrow">What We Make</div>
-            <h2 className="h1-section mt-3">71 precision-engineered components.</h2>
+            <h2 className="h1-section mt-3">65+ precision-engineered components, plus complete machines.</h2>
             <p className="lead mt-3 max-w-3xl">
               From drums and yokes to gears, bearings, clutch systems, shafts, and pulleys —
               covering virtually every mechanical need of a concrete mixer machine.
@@ -447,7 +447,7 @@ const About = () => {
             {[
               { icon: BadgeCheck, label: "Registered ® Trademark" },
               { icon: ShieldCheck, label: "35+ Years Experience" },
-              { icon: Factory, label: "71 Products" },
+              { icon: Factory, label: "65+ Parts" },
               { icon: Globe2, label: "Pan-India + Export" },
               { icon: Users, label: "Direct Manufacturer" },
             ].map(({ icon: Icon, label }, i) => (

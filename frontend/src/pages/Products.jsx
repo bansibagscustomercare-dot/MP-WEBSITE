@@ -57,11 +57,11 @@ const Products = () => {
   return (
     <>
       <SEO
-        title={cs ? cs.title : "Concrete Mixer Spare Parts Catalogue, 71 Parts | MP Brand"}
+        title={cs ? cs.title : "Concrete Mixer Spare Parts Catalogue, 65+ Parts | MP Brand"}
         description={
           cs
             ? cs.meta
-            : "Browse 71 concrete mixer spare parts from MP Brand: drums, ring gears, shafts, bearings, pedestals, pulleys, clutch and brake parts. Supplied across India, exported to Africa and the Middle East."
+            : "Browse 65+ concrete mixer spare parts from MP Brand: drums, ring gears, shafts, bearings, pedestals, pulleys, clutch and brake parts. Supplied across India, exported to Africa and the Middle East."
         }
         keywords={
           cs
@@ -74,10 +74,10 @@ const Products = () => {
 
       <PageHeader
         testId="products-header"
-        image="/images/header-products.webp"
+        image="/images/header-export.webp"
         eyebrow="Catalog"
         title={cs ? `${cs.h1}.` : "Our Products."}
-        subtext={cs ? cs.answer : "Precision-engineered concrete mixer spare parts. 71 components for every application."}
+        subtext={cs ? cs.answer : "Precision-engineered concrete mixer spare parts. 65+ components for every application."}
       />
 
       <section

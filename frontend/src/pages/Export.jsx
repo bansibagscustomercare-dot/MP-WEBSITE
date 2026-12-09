@@ -80,7 +80,7 @@ const Export = () => {
           <h2 className="h2-section">Where we supply</h2>
           <p className="lead mt-4 max-w-3xl">
             MP Brand is an Indian exporter of concrete mixer spare parts, shipping from Ahmedabad to buyers in Africa and the Middle East.
-            We make 71 cast iron and steel parts, including drums, ring gears, shafts and yokes, and we also sell the complete concrete mixer machine, manual and engine operated.
+            We make 65+ cast iron and steel parts, including drums, ring gears, shafts and yokes, and we also sell the complete concrete mixer machine, manual and engine operated.
             For export we can dismantle the machine and send it with all the parts required. We are GST and IEC registered.
             Send us a sample, drawing or photo with the part name and we will quote.
           </p>

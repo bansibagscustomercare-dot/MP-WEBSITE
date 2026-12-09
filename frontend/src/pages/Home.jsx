@@ -54,7 +54,7 @@ const Home = () => {
         sameAs: [],
         contactPoint: [{
           "@type": "ContactPoint",
-          telephone: SITE.phonePrimary,
+          telephone: [SITE.phonePrimary, SITE.phoneSecondary],
           email: SITE.email,
           contactType: "sales",
           areaServed: ["IN", "Africa", "Middle East"],
@@ -66,7 +66,7 @@ const Home = () => {
         "@id": `${SITE.domain}/#localbusiness`,
         name: "MP Brand",
         image: `${SITE.domain}/logo.png`,
-        telephone: SITE.phonePrimary,
+        telephone: [SITE.phonePrimary, SITE.phoneSecondary],
         email: SITE.email,
         areaServed: ["India", "Africa", "Middle East"],
         description: "Manufacturer and exporter of concrete mixer machines and cast iron mixer spare parts in Ahmedabad, India.",
@@ -231,13 +231,13 @@ const Home = () => {
           <h2 className="h2-section">Concrete mixer machines and parts from MP Brand</h2>
           <p className="lead mt-4 max-w-3xl">
             MP Brand is an Ahmedabad-based manufacturer of concrete mixer machines and spare parts. We sell the complete mixer machine, manual and engine operated,
-            and make 71 cast iron and steel parts, including mixer drums, Miller and Sayaji ring gears, bevel and drum shafts, yokes, bearing pedestals and pulleys.
+            and make 65+ cast iron and steel parts, plus complete machines, including mixer drums, Miller and Sayaji ring gears, bevel and drum shafts, yokes, bearing pedestals and pulleys.
             Founded in 1990 and part of Metro Engineering, we supply mixer makers, dealers and contractors across India and
             export to Africa and the Middle East. For export we can dismantle the machine and send it with all the parts required. GST and IEC registered.
           </p>
           <ul className="mt-6 grid gap-3 md:grid-cols-2 max-w-4xl text-[16px] text-[#3A3F45]">
             <li><strong className="text-black">35+ years of manufacturing.</strong> Founded 1990, relaunched 2017.</li>
-            <li><strong className="text-black">Wide range.</strong> Manual and engine operated mixer machines, plus 71 mixer parts, from one supplier.</li>
+            <li><strong className="text-black">Wide range.</strong> Manual and engine operated mixer machines, plus 65+ mixer parts and complete machines, from one supplier.</li>
             <li><strong className="text-black">Made to your requirement.</strong> Cast iron as standard, mild steel or other material on request.</li>
             <li><strong className="text-black">Domestic and export.</strong> Pan-India supply, container exports to Africa and the Middle East.</li>
           </ul>
@@ -260,6 +260,10 @@ const Home = () => {
               Chat on WhatsApp <ArrowRight size={18} strokeWidth={2.5} />
             </a>
             <Link to="/contact" className="btn-secondary">Contact page</Link>
+          </div>
+          <div className="flex flex-col gap-1 text-[15px] font-bold text-black md:basis-full">
+            <a href={`tel:${SITE.phonePrimary.replace(/\s/g, "")}`} className="hover:text-[#C04028]">{SITE.phonePrimary}</a>
+            <a href={`tel:${SITE.phoneSecondary.replace(/\s/g, "")}`} className="hover:text-[#C04028]">{SITE.phoneSecondary}</a>
           </div>
         </div>
       </section>

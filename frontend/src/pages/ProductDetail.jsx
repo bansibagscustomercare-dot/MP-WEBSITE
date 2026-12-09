@@ -24,17 +24,26 @@ const ProductDetail = () => {
   const image = product.image
     ? (product.image.startsWith("http") ? product.image : `${SITE.domain}${product.image}`)
     : `${SITE.domain}/logo.png`;
-  const waText = `Hi MP Brand! I am interested in ${product.name}. Please share details and price.`;
+  const isMachine = product.category === "machines";
+  const waText = isMachine
+    ? `Hi MP Brand! I would like a quote for ${product.name}. Please share details and price.`
+    : `Hi MP Brand! I am interested in ${product.name}. Please share details and price.`;
   const waUrl = whatsappChatURL(waText);
   const tel = `tel:${SITE.phonePrimary.replace(/\s+/g, "")}`;
+  const tel2 = `tel:${SITE.phoneSecondary.replace(/\s+/g, "")}`;
   const sku = `MP-${String(product.id).padStart(3, "0")}`;
 
-  const faqs = product.faqs || [
+  const machineFaqs = [
+    { q: `What is ${product.name}?`, a: `${product.detail} It is made by ${SITE.name} in Ahmedabad.` },
+    { q: `How do I get a quote for ${product.name}?`, a: `Message ${SITE.phonePrimary} on WhatsApp or email ${SITE.email}. Send your city or country and the quantity you need.` },
+    { q: `Do you supply ${product.name} in India and for export?`, a: "Yes. We supply across India and export to Africa and the Middle East." },
+  ];
+  const faqs = product.faqs || (isMachine ? machineFaqs : [
     { q: `What is ${product.name}?`, a: `${product.detail} It is made by ${SITE.name} in Ahmedabad for concrete mixer machines.` },
     { q: `What material is the ${product.name} made of?`, a: "Cast iron as standard. We can also make it in mild steel (MS) or another material as you require." },
     { q: `Can you make ${product.name} from a sample or drawing?`, a: "Yes. Send a sample, drawing or clear photos with the key dimensions and tooth count, and we will make the part to match." },
     { q: `Do you supply ${product.name} in India and for export?`, a: `Yes. We supply across India and export to Africa and the Middle East. Message ${SITE.phonePrimary} on WhatsApp or email ${SITE.email} for a quote.` },
-  ];
+  ]);
 
   const orgRef = { "@type": "Organization", name: SITE.name, url: SITE.domain };
   const jsonLd = [
@@ -45,12 +54,13 @@ const ProductDetail = () => {
       description: `${product.detail}${product.note ? " " + product.note : ""} Manufactured by ${SITE.name}, Ahmedabad, India.`,
       sku,
       mpn: sku,
-      category: product.category === "machines" ? "Concrete mixer machines" : `Concrete mixer machine parts > ${cat}`,
+      category: isMachine ? "Complete machines" : `Concrete mixer machine parts > ${cat}`,
       image: [image],
       url,
       brand: { "@type": "Brand", name: SITE.name },
       manufacturer: orgRef,
-      ...(product.category === "machines" ? {} : { material: "Cast iron (mild steel or other material on request)" }),
+      ...(product.specs ? { additionalProperty: product.specs.map((x) => ({ "@type": "PropertyValue", name: x.label, value: x.value })) } : {}),
+      ...(isMachine ? {} : { material: "Cast iron (mild steel or other material on request)" }),
       // No price is published, so no "offers" block (prices are on request).
     },
     faqJsonLd(faqs),
@@ -69,7 +79,7 @@ const ProductDetail = () => {
   return (
     <>
       <SEO
-        title={`${product.name} | Concrete Mixer Part | ${SITE.name}`}
+        title={isMachine ? `${product.name} | ${SITE.name}, Ahmedabad` : `${product.name} | Concrete Mixer Part | ${SITE.name}`}
         description={product.seoDesc || `${product.name}: ${product.detail} Made in cast iron by ${SITE.name}, Ahmedabad, to your sample or drawing. Supplied across India, exported to Africa and the Middle East.`}
         keywords={`${product.name}, ${product.name} manufacturer, ${cat.toLowerCase()} concrete mixer, concrete mixer spare parts India, concrete mixer parts exporter, ${SITE.name}`}
         path={path}
@@ -115,7 +125,8 @@ const ProductDetail = () => {
                   ["Category", cat],
                   ["Manufacturer", `${SITE.name}, Ahmedabad`],
                   ["Supply", "India, with exports to Africa and the Middle East"],
-                  ["Price and sizes", "On request"],
+                  ...(product.specs ? product.specs.map((x) => [x.label, x.value]) : []),
+                  [product.specs ? "Price" : "Price and sizes", "On request"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-6 py-3 border-b border-hairline">
                     <dt className="font-bold uppercase tracking-[0.04em] text-[13px] text-[#3A3F45]">{k}</dt>
@@ -132,7 +143,7 @@ const ProductDetail = () => {
                   className="btn-primary justify-between sm:flex-1"
                   data-testid="product-whatsapp-btn"
                 >
-                  <span className="inline-flex items-center gap-2"><MessageCircle size={18} /> WhatsApp us</span>
+                  <span className="inline-flex items-center gap-2"><MessageCircle size={18} /> {isMachine ? "Get a Quote" : "WhatsApp us"}</span>
                   <ArrowRight size={18} strokeWidth={2.5} />
                 </a>
                 <button
@@ -147,6 +158,9 @@ const ProductDetail = () => {
               <a href={tel} className="mt-3 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#C04028]">
                 <Phone size={16} /> {SITE.phonePrimary}
               </a>
+              <a href={tel2} className="mt-1 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#C04028]">
+                <Phone size={16} /> {SITE.phoneSecondary}
+              </a>
             </div>
           </div>
         </div>
@@ -156,7 +170,9 @@ const ProductDetail = () => {
         <div className="container-mp">
           <p className="max-w-3xl text-[16px] leading-relaxed text-[#3A3F45]">
             {product.category === "machines"
-              ? `${product.name} is available in manual and engine operated models. Message us for a quote. Supplied across India and exported to Africa and the Middle East.`
+              ? (product.specs
+                ? `Message us on WhatsApp for a quote on ${product.name}. Supplied across India and exported to Africa and the Middle East.`
+                : `${product.name} is available in manual and engine operated models. Message us for a quote. Supplied across India and exported to Africa and the Middle East.`)
               : `${product.name} is made in cast iron as standard, or in mild steel or another material to your requirement. Send a sample or drawing for a quote. Supplied across India and exported to Africa and the Middle East.`}
           </p>
           <h2 className="h2-section mt-8 mb-4">{product.name}: common questions</h2>
