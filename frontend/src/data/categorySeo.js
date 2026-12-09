@@ -116,10 +116,10 @@ export const categorySeo = {
   },
   "chain-wheels": {
     title: "Chain Wheels, Sprockets and Rings for Concrete Mixers | MP Brand",
-    meta: "86 and 48 teeth chain wheels, 66T and 86T 3:4 rings, 46 teeth rings and combi sprockets for mixers. Made in Ahmedabad.",
+    meta: "48 teeth chain wheels, 66T and 86T 3:4 rings, 46 teeth rings and combi sprockets for mixers. Made in Ahmedabad.",
     h1: "Chain wheels and sprockets",
-    answer: "A chain wheel is a toothed wheel that carries a drive chain. MP Brand makes 86 teeth and 48 teeth chain wheels, 38 teeth chain wheels, 66T and 86T 3:4 rings, 46 teeth rings and 11 teeth combi sprockets.",
-    keywords: "concrete mixer chain wheel, 86 teeth chain wheel, 48 teeth chain wheel, combi sprocket",
+    answer: "A chain wheel is a toothed wheel that carries a drive chain. MP Brand makes 48 teeth chain wheels, 38 teeth chain wheels, 66T and 86T 3:4 rings, 46 teeth rings and 11 teeth combi sprockets.",
+    keywords: "concrete mixer chain wheel, 48 teeth chain wheel, combi sprocket",
     faqs: [
       F("How do I order a chain wheel?", "Send the tooth count, bore size and a photo."),
       F("Do you make 3:4 rings?", "Yes, in 66T and 86T."),

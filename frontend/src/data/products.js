@@ -1,4 +1,4 @@
-// MP Brand — product catalog (79 products, 64 with photos)
+// MP Brand — product catalog (67 parts + 7 complete machines)
 // Categories: drums, gears, shafts, clutch, bearings, pedestals, pulleys, rollers, brakes, chain-wheels, brackets, moulds, misc
 
 export const categories = [
@@ -36,6 +36,80 @@ const rawProducts = [
     ],
   },
 
+  {
+    id: 85, name: "Cement Mixer Machine Without Hopper", category: "machines",
+    detail: "Cement Mixer Machine Without Hopper on a heavy steel chassis with 4 pneumatic wheels.",
+    image: "/images/products/cement-mixer-machine-without-hopper.webp",
+    specs: [
+      { label: "Chassis", value: "Heavy steel chassis on 4 pneumatic wheels" },
+      { label: "Drum", value: "Specially shaped mixing blades for efficient mixing" },
+      { label: "Power", value: "5 HP air-cooled diesel engine or 5 HP electric motor" },
+      { label: "Size (approx.)", value: "8' L x 5'6\" W x 6'2\" H" },
+      { label: "Weight (approx.)", value: "900 kg" },
+    ],
+  },
+  {
+    id: 86, name: "Cement Mixer Machine Half Bag", category: "machines",
+    detail: "Cement Mixer Machine Half Bag on a heavy steel chassis with 4 pneumatic wheels.",
+    image: "/images/products/cement-mixer-machine-half-bag.webp",
+    note: "Motor body and diesel body models",
+    specs: [
+      { label: "Chassis", value: "Heavy steel chassis on 4 pneumatic wheels" },
+      { label: "Drum", value: "Cast iron drum and yoke with mixing blades" },
+      { label: "Power", value: "5 HP air-cooled diesel engine or 2 HP electric motor" },
+      { label: "Size (approx.)", value: "8' L x 5'6\" W x 5'6\" H" },
+      { label: "Weight (approx.)", value: "700 kg" },
+    ],
+  },
+  {
+    id: 87, name: "Cement Mixer Machine With Hopper", category: "machines",
+    detail: "Cement Mixer Machine With Hopper on a heavy steel chassis with 4 pneumatic wheels.",
+    image: "/images/products/cement-mixer-machine-with-hopper.webp",
+    note: "Easy to operate",
+    specs: [
+      { label: "Chassis", value: "Heavy steel chassis on 4 pneumatic wheels" },
+      { label: "Drum", value: "Cast iron mixing blades" },
+      { label: "Power", value: "6.5 or 7.5 HP air-cooled diesel engine, or 5 HP electric motor" },
+      { label: "Size (approx.)", value: "9'6\" L x 6'8\" W x 9'5\" H" },
+      { label: "Weight (approx.)", value: "1375 to 1450 kg" },
+    ],
+  },
+  {
+    id: 88, name: "Cement Mixer Machine Stand Type With Motor", category: "machines",
+    detail: "Fixed stand type Cement Mixer Machine with electric motor, for cement pipe factories.",
+    image: "/images/products/cement-mixer-machine-stand-type-with-motor.webp",
+    specs: [
+      { label: "Type", value: "Fixed stand type, no wheels" },
+      { label: "Drive", value: "Electric motor" },
+      { label: "Use", value: "Cement pipe factories" },
+      { label: "Specifications", value: "On request" },
+    ],
+  },
+  {
+    id: 89, name: "Cement Mixer Machine With Electric Motor for Cement Pipe", category: "machines",
+    detail: "Wheeled Cement Mixer Machine with electric motor, made for cement pipe factories.",
+    image: "/images/products/cement-mixer-machine-with-electric-motor-for-cement-pipe.webp",
+    specs: [
+      { label: "Type", value: "Wheeled version" },
+      { label: "Drive", value: "Electric motor" },
+      { label: "Use", value: "Made for cement pipe factories" },
+      { label: "Specifications", value: "On request" },
+    ],
+  },
+  {
+    id: 90, name: "Monkey Lift 150 / 300 kg", category: "machines",
+    detail: "Monkey Lift in two models, SM-150 (150 kg) and SM-300 (300 kg).",
+    image: "/images/products/monkey-lift-150-300-kg.webp",
+    specs: [
+      { label: "Models", value: "SM-150 (150 kg) and SM-300 (300 kg)" },
+      { label: "Height", value: "100 ft" },
+      { label: "Boom length", value: "About 6.5 ft" },
+      { label: "Power", value: "2 HP electric motor (SM-150), 3 HP single or three phase (SM-300)" },
+      { label: "Supplied with", value: "Complete with 2 buckets and 2 wheel barrows" },
+      { label: "Wire rope", value: "10 mm" },
+    ],
+  },
+
   // ── drums ──────────────────────────────
   { id: 1, name: "Drum & Yoke", category: "drums", detail: "Cast drum and yoke assembly for concrete mixers.", image: "/images/products/drum-yoke.webp" },
   { id: 70, name: "CI Miller Drum New Model", category: "drums", detail: "Cast iron Miller mixer drum, new model.", image: "/images/products/ci-miller-drum-new-model.webp" },
@@ -51,14 +125,11 @@ const rawProducts = [
   // ── gears ──────────────────────────────
   { id: 9, name: "12T Bevel Gear", category: "gears", detail: "12-tooth bevel gear for mixer drives.", image: "/images/products/12t-bevel-gear.webp" },
   { id: 12, name: "1/2 Bag 18 Teeth Gear", category: "gears", detail: "18-tooth half-bag mixer transmission gear.", image: "/images/products/15t-1-2-bag-gear.webp" },
-  { id: 13, name: "Lime Mixer 16T Gear", category: "gears", detail: "16-tooth gear for lime mixer drive systems.", image: "/images/products/lime-mixer-16t-gear.webp" },
   { id: 14, name: "14/10 14 Teeth Gear", category: "gears", detail: "14/10 series 14-tooth transmission gear.", image: "/images/products/15t-1-2-bag-gear.webp" },
-  { id: 15, name: "18 Teeth Winget Gear", category: "gears", detail: "Winget-compatible 18-tooth drive gear.", image: "/images/products/15t-1-2-bag-gear.webp" },
   { id: 16, name: "15T 1:2 Bag Gear", category: "gears", detail: "15-tooth gear for half-bag mixer drives.", image: "/images/products/15t-1-2-bag-gear.webp" },
   { id: 17, name: "85 Teeth Miller Ring", category: "gears", detail: "Miller 85-tooth ring gear.", image: "/images/products/85-teeth-miller-ring.webp" },
   { id: 18, name: "85 Teeth Sayaji Ring", category: "gears", detail: "Sayaji-compatible 85-tooth ring gear.", image: "/images/products/85-teeth-sayaji-ring.webp" },
   { id: 19, name: "60T Female Gear", category: "gears", detail: "60-tooth female (clutch) gear.", image: "/images/products/60t-female-gear.webp" },
-  { id: 73, name: "60*1 Female Ring", category: "gears", detail: "60*1 female ring gear.", image: "/images/products/60-1-female-ring.webp" },
   { id: 20, name: "70T 1:2 Bag Gear Ring", category: "gears", detail: "70-tooth ring gear for half-bag mixers.", image: "/images/products/70t-1-2-bag-gear-ring.webp" },
   { id: 21, name: "11 Teeth Bush Gear", category: "gears", detail: "11-tooth bush gear, bushed-bore design.", image: "/images/products/11-teeth-bush-gear.webp" },
   { id: 22, name: "10 Teeth Gear", category: "gears", detail: "10-tooth pinion gear.", image: "/images/products/10-teeth-gear.webp" },
@@ -110,7 +181,6 @@ const rawProducts = [
 
   // ── chain-wheels ──────────────────────────────
   { id: 58, name: "66T 3:4 Ring", category: "chain-wheels", detail: "66-tooth 3:4 chain wheel ring.", image: "/images/products/66t-3-4-ring.webp" },
-  { id: 59, name: "86 Teeth Chain Wheel", category: "chain-wheels", detail: "86-tooth chain wheel.", image: "/images/products/86-teeth-chain-wheel.webp" },
   { id: 77, name: "86T 3:4", category: "chain-wheels", detail: "86-tooth 3:4 chain wheel.", image: "/images/products/86t-3-4.webp" },
   { id: 60, name: "46*1 T Ring", category: "chain-wheels", detail: "46*1 tooth chain wheel ring.", image: "/images/products/46-1-t-ring.webp" },
   { id: 61, name: "48 Teeth Chain Wheel", category: "chain-wheels", detail: "48-tooth chain drive sprocket.", image: "/images/products/46-1-t-ring.webp" },
